@@ -1129,13 +1129,16 @@ _dwarf_get_abbrev_for_code(Dwarf_CU_Context context,
     return DW_DLV_NO_ENTRY;
 }
 
-/*
-    We check that:
-        areaptr <= strptr.
-        a NUL byte (*p) exists at p < end.
+/*  Initial tests:
+        areaptr not NULL,
+        areaptr <= strptr,
+        strptr < areaendptr,
     and return DW_DLV_ERROR if a check fails.
 
-    de_assume_string_in_bounds
+    de_assume_string_in_bounds is an option available
+    to callers so if the initial tests pass we do not
+    need to check every byte to find the terminating NUL
+    byte (we hope there is a terminating NUL).
 */
 int
 _dwarf_check_string_valid(Dwarf_Debug dbg,void *areaptr,
@@ -1147,7 +1150,7 @@ _dwarf_check_string_valid(Dwarf_Debug dbg,void *areaptr,
     Dwarf_Small *p = strptr;
     Dwarf_Small *end = areaendptr;
 
-    if (p < start) {
+    if (!start || p < start) {
         _dwarf_error(dbg,error,suggested_error);
         return DW_DLV_ERROR;
     }
@@ -1156,7 +1159,7 @@ _dwarf_check_string_valid(Dwarf_Debug dbg,void *areaptr,
         return DW_DLV_ERROR;
     }
     if (dbg->de_assume_string_in_bounds) {
-        /* This NOT the default. But folks can choose
+        /*  This NOT the default. But folks can choose
             to live dangerously and just assume strings ok. */
         return DW_DLV_OK;
     }
