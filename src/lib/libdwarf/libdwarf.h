@@ -9472,6 +9472,8 @@ DW_API int dwarf_get_ranges_section_name(Dwarf_Debug dw_dbg,
 
     This is not from DWARF information, it is
     from object file headers.
+    It returns DW_DLV_OK or DW_DLV_ERROR.
+    Never returns DW_DLV_NO_ENTRY.
 */
 DW_API int dwarf_get_offset_size(Dwarf_Debug dw_dbg,
     Dwarf_Half  *    dw_offset_size,
@@ -9481,6 +9483,8 @@ DW_API int dwarf_get_offset_size(Dwarf_Debug dw_dbg,
 
     This is not from DWARF information, it is
     from object file headers.
+    It returns DW_DLV_OK or DW_DLV_ERR.
+    Never returns DW_DLV_NO_ENTRY.
 */
 DW_API int dwarf_get_address_size(Dwarf_Debug dw_dbg,
     Dwarf_Half  *    dw_addr_size,
