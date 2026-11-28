@@ -1,6 +1,34 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <dwarfbug>
 <dwbug>
+<dwid>DW202611-001</dwid>
+<cve></cve>
+<fuzzer>oss fuzz 590193532</fuzzer>
+<datereported>2026-11-24</datereported>
+<reportedby>David Korczynski</reportedby>
+<product>libdwarf</product>
+<vulnerability> Crash dereferencing NULL pointer
+</vulnerability>
+<description> A crash is likely.
+  Mismatched section types and names in an Elf header
+  prevents some sections from being read.
+  Programs ignoring errors can then dereference NULL
+  inside the library resulting in the library crash.
+  The internal library function _dwarf_check_string_valid()
+  now also checks for a NULL and returns an ERROR,
+  avoiding the crash.
+  The bug (failure to check) has been present for many
+  years. It's fairly recent for fuzzers to build Elf
+  with inconsistent name ,type, and flags on one
+  or more sections.
+</description>
+<datefixed>2026-11-28</datefixed>
+<references> regressiontests/ossfuzz590193532/fuzz_globals-4849281616642048
+</references>
+<gitfixid>7350297ef0e56e06c5147e009d64bb33cbca7b9b</gitfixid>
+<tarrelease></tarrelease>
+</dwbug>
+<dwbug>
 <dwid>DW202610-001</dwid>
 <cve>CVE-2026-116732</cve>
 <fuzzer></fuzzer>

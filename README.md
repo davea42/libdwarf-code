@@ -34,7 +34,7 @@ using configure,cmake, and meson.
 
 [![OpenSSF Best Practices](https://bestpractices.coreinfrastructure.org/projects/7275/badge)](https://bestpractices.coreinfrastructure.org/projects/7275)
 
-    Version 2.3.4  Released 20 November  2026.
+    Version 2.3.4  Released  2 December  2026.
     Version 2.3.3  Released 22 September 2026.
     Version 2.3.2  Released  7 July      2026.
     Version 2.3.1  Released  4 March     2026.
