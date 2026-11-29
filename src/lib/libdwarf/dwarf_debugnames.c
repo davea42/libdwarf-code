@@ -1542,6 +1542,32 @@ dwarf_dnames_name(Dwarf_Dnames_Head dn,
 
         secdataptr = (Dwarf_Small *)dbg->de_debug_str.dss_data;
         secdatalen = dbg->de_debug_str.dss_size;
+        if (!secdataptr || debugstroffset >= secdatalen) {
+            /*  debugstroffset comes straight out of the
+                .debug_names string offsets array, so it has
+                to be checked against .debug_str before it is
+                turned into a pointer.  An object with
+                .debug_names but no .debug_str leaves
+                secdataptr NULL, and then neither
+                secdataptr+debugstroffset nor the
+                secdataptr+secdatalen end pointer is a
+                pointer we may compute or compare. */
+            dwarfstring m;
+
+            dwarfstring_constructor(&m);
+            dwarfstring_append_printf_u(&m,
+                "DW_DLE_FORM_STRING_BAD_STRING: "
+                ".debug_names string offset 0x%x",
+                debugstroffset);
+            dwarfstring_append_printf_u(&m,
+                " is not inside .debug_str, of length 0x%x."
+                " Corrupt DWARF.",secdatalen);
+            _dwarf_error_string(dbg,error,
+                DW_DLE_FORM_STRING_BAD_STRING,
+                dwarfstring_string(&m));
+            dwarfstring_destructor(&m);
+            return DW_DLV_ERROR;
+        }
         secend = secdataptr+secdatalen;
         strpointer = secdataptr +debugstroffset;
         res_s = _dwarf_check_string_valid(dbg,
