@@ -164,7 +164,8 @@
     If your initialization provided an 'errhand'
     function pointer argument (see below) the
     library will call errhand if an error is encountered.
-    (Your errhand function could exit if you so choose.)
+    (Your errhand function could exit if you so choose.
+    It really should just emit a message of some kind and )
 
     The the library will then return DW_DLV_ERROR, though
     you will have no way to identify what the error was.
@@ -266,6 +267,11 @@
     libdwarf call ... but the calling function will not
     know what the error was.
 
+    If the object file being read is sufficiently
+    corrupted you will be unable to continue without
+    getting a crash/segfault in the library.
+    Calling dwarf_finish(dbg) is safe to do.
+
     @code
     Dwarf_Ptr x = address of some struct I want in the errhandler;
     res = dwarf_init_path(...,my_dw_errhandler,x,... );
@@ -279,7 +285,28 @@
     So let us examine a simple case where anything could
     happen.  We are taking the
     <b>recommended A)</b>
-    method of using a non-null Dwarf_Error*:
+    method of using a non-null Dwarf_Error*, and
+    you should too:
+
+    On opening a Dwarf_Dbg initialize your Dwarf_Error *;
+    
+    @code
+    int           res = 0;
+    char          out_buffer [SIZE];
+    unsigned int  bufferlen = sizeof(out_buffer);
+    unsigned int  groupnumber = DW_GROUPNUMBER_ANY; 
+    Dwarf_Handler errhand = 0;
+    Dwarf_Ptr     errarg = 0;
+    Dwarf_Debug*  dbg = 0;
+    Dwarf_Error   err = 0;
+    Dwarf_Error   *errp = 0;
+    ...
+    res = dwarf_init_path(
+        path, out_buffer, bufferlen,
+        groupnumber,
+        errhand, dw_errarg,
+        &dw_dbg, errp);
+    @endcode
 
     @code
     int func(Dwarf_Dbg dbg,Dwarf_Die die, Dwarf_Error* error) {
@@ -343,7 +370,10 @@
     program then you want to free any local memory
     you allocated and return res.  If it is a small
     or experimental program print something and exit
-    (possibly leaking memory).
+    (possibly leaking memory).  The library goes to
+    great lengths to record what it allocated and
+    dwarf_finish(dbg) will free all those allocations
+    that you did not already dealloc.
 
     If you want to discard the error report from the
     dwarf_siblingof_c() call then possibly do
@@ -355,7 +385,8 @@
 
     Except in a special case involving function
     dwarf_set_de_alloc_flag() (which you will not usually
-    call), any dwarf_dealloc() that is needed will
+    call), any dwarf_dealloc() that is needed to done
+    or deallocated  will
     happen automatically when you call dwarf_finish().
 
     @subsubsection A Slight Performance Enhancement
