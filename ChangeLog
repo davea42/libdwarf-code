@@ -1,3 +1,202 @@
+2026-11-29:  David Anderson
+    commit 6531fad0579f0eef8bd31dc97ec653ffca63346b
+    Merge: 2233f53c f3533e63
+
+    Merge branch 'main' of https://github.com/davea42/libdwarf-code
+
+    Merging #387  fixing a failure to check the value
+    of length in a DW_FORM_block*.
+
+2026-11-30:  Mounika2456
+    commit f3533e63580923f13008ece12b7029bf9550f635
+
+    bound DW_FORM_block/exprloc lengths in _dwarf_get_size_of_val (#387)
+
+    _dwarf_get_size_of_val() rejects a DW_FORM_block1, DW_FORM_block2 or
+    DW_FORM_block4 payload longer than the bytes left in the section but
+    returns the DW_FORM_block and DW_FORM_exprloc ULEB128 length
+    unchecked. dwarf_attrlist() adds that size to info_ptr before testing
+    it, so a length near 2^64 overflows the pointer. Bound the length by
+    the bytes remaining, the way the block1/block2/block4 cases already
+    do.
+
+2026-11-29:  David Anderson
+    commit 2233f53c492fc994b5c18f66abfeef0368d49bde
+    Merge: 62839f4b 1efe8991
+
+    Merge branch 'main' of https://github.com/davea42/libdwarf-code
+
+2026-11-29:  David Anderson
+    commit 62839f4b0a818e620e235b261b3dee78e298ed13
+
+    A variety of changes all intended to reduce the
+    probability of a crash when users fail to
+    use the recommended use of Dwarf_Error in
+    calling libdwarf on a very badly corrupted object file.
+
+    There was no problem with even corrupted object files
+    in general before.
+
+            modified:   src/lib/libdwarf/dwarf_debuglink.c
+            modified:   src/lib/libdwarf/dwarf_error.h
+            modified:   src/lib/libdwarf/dwarf_generic_init.c
+            modified:   src/lib/libdwarf/dwarf_init_finish.c
+            modified:   src/lib/libdwarf/dwarf_xu_index.c
+
+2026-11-29:  David Anderson
+    commit 77158ae7caa7b4828d5650383be3c4f863b22aad
+
+    Now being more direct to use the approved error
+    handling method.
+            modified:   doc/libdwarf.dox
+            modified:   doc/libdwarf.pdf
+
+2026-11-29:  David Anderson
+    commit 8f48ba2e7fa3c64fb1b78008652cd7204f98f0a0
+
+    We were improperly ignoreing the DW_DLV_NO_ENTRY
+    return from _dwarf_load_section(),
+    but now we notice properly.
+            modified:   src/lib/libdwarf/dwarf_debugnames.c
+
+2026-11-30:  arshsmith
+    commit 1efe899183c8b39b8b3c88bf798e508450e3b2eb
+
+    validate the .debug_str offset in dwarf_dnames_name (#388)
+
+2026-11-29:  David Anderson
+    commit dd90e4195f7a8a5ea7aca4bac5c39ab0c6010219
+    Merge: 0f90a042 3a738ab8
+
+    Merge branch 'main' of https://github.com/davea42/libdwarf-code
+
+    testcase merge from ossfuzz
+
+2026-11-29:  David Anderson
+    commit 0f90a0426257ca1cde9b6ae9029ade81e858129d
+
+    This testcase was using a Dwarf_Error *errp = 0;
+    which has always been Not Recommended in the library documentation.
+
+    Following the Not Recommended approach when reading
+    a severely corrupted object file will lead to a
+    crash/segfault .. sometimes.
+    This changes the source to follow the recommended
+    approach  which is
+      Dwarf_Error *errp = &error;
+
+    Moreover
+      Dwarf_Error error = 0;
+    is also required, but that was already true
+    in this source file.
+    No other change is required.
+            modified:   fuzz/fuzz_macro_dwarf5.c
+
+2026-11-29:  David Anderson
+    commit 3a738ab8fdc9f2feaf311981d246ef134e3c737f
+
+    This testcase was using a Dwarf_Error *errp = 0;
+    which has always been Not Recommended in the library documentation.
+
+    Following the Not Recommended approach when reading
+    a severely corrupted object file will lead to a
+    crash/segfault .. sometimes.
+    This changes the source to follow the recommended
+    approach  which is
+    Dwarf_Error *errp = &error;
+    No other change is required.
+            modified:   fuzz/fuzz_macro_dwarf5.c
+
+2026-11-29:  David Anderson
+    commit cebb1b72e1e94a6e47db264f385b5494d07dcae8
+
+    Adds the qualifier that if using the Not Recommended
+    approach to error handling the library may crash/segfault
+    if the object file being read is sufficiently corrupt.
+    So follow the recommended approach instead.
+            modified:   doc/libdwarf.dox
+            modified:   doc/libdwarf.pdf
+
+2026-11-28:  David Anderson
+    commit c56e3045cc435f6724038067d71686d8293aebac
+
+    With latest updates.
+            modified:   README.md
+            modified:   bugxml/data.txt
+            modified:   bugxml/dwarfbug.html
+            modified:   bugxml/dwarfbug.xml
+            modified:   bugxml/dwarfbuglohi.html
+            modified:   doc/libdwarf.dox
+
+2026-11-28:  David Anderson
+    commit 7350297ef0e56e06c5147e009d64bb33cbca7b9b
+
+    Fixing oss fuzz 590193532.
+    dwarfbug DW202611-001
+       Mismatched section types and names in an Elf header
+       prevents some sections from being read.
+       Programs ignoring errors can then dereference NULL
+       inside the library resulting in the library crash.
+       The internal library function _dwarf_check_string_valid()
+       now also checks for a NULL and returns an ERROR,
+       avoiding the crash.
+       The bug (failure to check) has been present for many
+       years. It's fairly recent for fuzzers to build Elf
+       with inconsistent name ,type, and flags on one
+       or more sections.
+            modified:   src/lib/libdwarf/dwarf_util.c
+
+2026-11-27:  David Anderson
+    commit b40d74835d012d83074a74052d13bf761f0de73f
+
+    Added comentary on dwarf_get_offset_size() and
+    dwarf_get_address_size().
+            modified:   libdwarf.h
+
+2026-11-27:  Mounika2456
+    commit 013ebf91b62a4aa90ec1a6f8891decf9c8212a79
+
+    bound _dwarf_exec_frame_instr by the caller's register table size (#386)
+
+2026-11-26:  David Anderson
+    commit be5762cf18821e74b6d91af46e402364610cc22f
+
+    Remove an obsolete (now meaningless)comment.
+            modified:   src/bin/dwarfdump/print_die.c
+
+2026-11-26:  David Anderson
+    commit 89be0e3c986445bf285bc6290a3ad1db54f98a34
+
+    A minor rearrangement in _dwarf_elf_load_a_relx_batch()
+    with a comment explaining
+    what error is being detected.
+            modified:   src/lib/libdwarf/dwarf_elf_load_headers.c
+
+2026-11-25:  Mounika2456
+    commit d6d46ce731827caf90b388885ed730090a74a01d
+
+    check DW_FORM_flag is inside the CU in dwarf_formflag (#384)
+
+    dwarf_attr() can return an attribute whose value pointer is the
+    end of the CU when the last byte of the CU is the abbrev code of
+    a DIE with a DW_FORM_flag attribute. dwarf_formflag() then read
+    one byte past the .debug_info buffer. Reject the pointer the same
+    way the DW_FORM_ref1 and DW_FORM_data1 readers already do.
+
+2026-11-24:  David Anderson
+    commit a62539bfe8c5b3fb3df60f1fd4c1a4cafa407ab9
+
+    Issue #380
+    Final part of printing/retrieving correct loclist
+    data.
+            modified:   src/lib/libdwarf/dwarf_loclists.c
+
+2026-11-23:  David Anderson
+    commit e7836f5fc6d71fe8aac5ce47a44354235a7ba5eb
+
+    New changes, and now up to date.
+            modified:   ChangeLog
+
 2026-11-23:  David Anderson
     commit fa6f9c029b19f07f78fd0111acef4b73ad6345a5
 
