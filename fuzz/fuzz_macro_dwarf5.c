@@ -54,7 +54,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
   Dwarf_Handler errhand = 0;
   Dwarf_Ptr errarg = 0;
   Dwarf_Sig8 hash8;
-  Dwarf_Error *errp = 0;
+  Dwarf_Error *errp = &error;
   int simpleerrhand = 0;
   int i = 0;
   Dwarf_Die die;
