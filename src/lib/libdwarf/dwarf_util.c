@@ -575,8 +575,23 @@ _dwarf_get_size_of_val(Dwarf_Debug dbg,
 
     case DW_FORM_block:
     case DW_FORM_exprloc: {
+        Dwarf_Unsigned space_left = 0;
+
         DECODE_LEB128_UWORD_LEN_CK(val_ptr,length,leb128_length,
             dbg,error,section_end_ptr);
+        /*  val_ptr now points just past the length.
+            ptrdiff_t is generated but not named */
+        space_left = (section_end_ptr >= val_ptr)?
+            (section_end_ptr - val_ptr):0;
+        if (length > space_left)  {
+            _dwarf_error_string(dbg,error,
+                DW_DLE_FORM_BLOCK_LENGTH_ERROR,
+                "DW_DLE_FORM_BLOCK_LENGTH_ERROR: a DW_FORM_block"
+                " or DW_FORM_exprloc"
+                " runs off the end of the section."
+                " Corrupt Dwarf.");
+            return DW_DLV_ERROR;
+        }
         *size_out = length + leb128_length;
         return DW_DLV_OK;;
     }
