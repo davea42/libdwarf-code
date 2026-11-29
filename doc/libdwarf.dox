@@ -112,7 +112,8 @@
     and then act accordingly.
 
     <b>A) The recommended approach</b> is to
-    define a Dwarf_Error and initialize it to 0.
+    define a Dwarf_Error and initialize it to 0
+    pass in the address of the Dwarf_Error.
 
     @code
     Dwarf_Error error = 0;
@@ -123,7 +124,8 @@
     int res = dwarf_tag(die,DW_TAG_compile_unit,&error);
     @endcode
 
-    The possible return values to res are, in general:
+    
+    The only possible return values in res are
     @code
     DW_DLV_OK
     DW_DLV_NO_ENTRY
@@ -150,6 +152,10 @@
 
     <b>B) An alternative (not recommended)</b> approach is
     to pass NULL to the error argument.
+
+    This will seem to work but when reading a sufficiently
+    corrupt object file the library may crash/segfault.
+    <b>You have been warned.</b>
 
     @code
     int res = dwarf_tag(die,DW_TAG_compile_unit,NULL);
@@ -1209,6 +1215,7 @@
     One was reading .debug_macro sections incorrectly.
     Fixed an issue reading DWARF4 loclists 
     DW_LLE_GNU_start_end_entry entries.
+    There were many more.
 
     <b>Changes 2.3.2 to 2.3.3</b>
 
