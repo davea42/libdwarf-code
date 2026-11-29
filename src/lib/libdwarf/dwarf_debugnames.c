@@ -791,7 +791,7 @@ dwarf_dnames_header(Dwarf_Debug dbg,
         return DW_DLV_NO_ENTRY;
     }
     res = _dwarf_load_section(dbg, &dbg->de_debug_str,error);
-    if (res == DW_DLV_ERROR) {
+    if (res != DW_DLV_OK) {
         return res;
     }
     if (starting_offset >= section_size) {
