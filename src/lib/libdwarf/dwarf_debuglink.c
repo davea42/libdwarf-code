@@ -972,14 +972,14 @@ dwarf_gnu_debuglink(Dwarf_Debug dbg,
     if (dbg->de_gnu_debuglink.dss_size) {
         pdebuglink = &dbg->de_gnu_debuglink;
         res = _dwarf_load_section(dbg, pdebuglink,error);
-        if (res == DW_DLV_ERROR) {
+        if (res != DW_DLV_OK) {
             return res;
         }
     }
     if (dbg->de_note_gnu_buildid.dss_size) {
         pbuildid = &dbg->de_note_gnu_buildid;
         res = _dwarf_load_section(dbg, pbuildid,error);
-        if (res == DW_DLV_ERROR) {
+        if (res != DW_DLV_OK) {
             return res;
         }
     }

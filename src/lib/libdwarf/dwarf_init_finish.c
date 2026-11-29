@@ -212,7 +212,7 @@ get_basic_section_data(Dwarf_Debug dbg,
         they never assign a real section section-number
         0 to dss_index. */
     if (secdata->dss_index != 0) {
-        DWARF_DBG_ERROR(dbg, duperr, DW_DLV_ERROR);
+        DWARF_DBG_ERROR(dbg, duperr, error);
     }
     if (doas->as_size == 0) {
         /*  As of 2018 it seems impossible to detect
@@ -223,7 +223,7 @@ get_basic_section_data(Dwarf_Debug dbg,
             return DW_DLV_OK;
         }
         /* Know no reason to allow section */
-        DWARF_DBG_ERROR(dbg, emptyerr, DW_DLV_ERROR);
+        DWARF_DBG_ERROR(dbg, emptyerr, error);
     }
     secdata->dss_index = section_index;
     secdata->dss_size  = doas->as_size;
@@ -455,7 +455,10 @@ insert_sht_list_in_group_map(Dwarf_Debug dbg,
     if (res != DW_DLV_OK) {
         _dwarf_malloc_section_free(&secdata);
         _dw_empty_this_section(&secdata);
-        return res;
+        if (error) {
+            return DW_DLV_ERROR;
+        }
+        return DW_DLV_NO_ENTRY;
     }
     if (!secdata.dss_data) {
         _dw_empty_this_section(&secdata);
@@ -466,7 +469,10 @@ insert_sht_list_in_group_map(Dwarf_Debug dbg,
         _dwarf_malloc_section_free(&secdata);
         _dw_empty_this_section(&secdata);
         _dwarf_error(dbg,error,DW_DLE_GROUP_INTERNAL_ERROR);
-        return DW_DLV_ERROR;
+        if (error) {
+            return DW_DLV_ERROR;
+        }
+        return DW_DLV_NO_ENTRY;
     }
     /*  So now pick up the data in dss_data.
         It is an array of 32 bit fields.
@@ -883,7 +889,7 @@ _dwarf_setup(Dwarf_Debug dbg, Dwarf_Error * error)
         }
         if (res == DW_DLV_ERROR){
             free(sections);
-            DWARF_DBG_ERROR(dbg, err, DW_DLV_ERROR);
+            DWARF_DBG_ERROR(dbg, err, error);
         }
         scn_name = doas.as_name;
         if (!groupnumber) {
@@ -936,14 +942,14 @@ _dwarf_setup(Dwarf_Debug dbg, Dwarf_Error * error)
 #if 0 /* Removed check for section duplication */
                 /* DUPLICATE */
                 DWARF_DBG_ERROR(dbg, DW_DLE_SECTION_DUPLICATION,
-                    DW_DLV_ERROR);
+                    error);
                 /* Metrowerks does this nonsense */
 #endif
                 continue;
             }
             if (res == DW_DLV_ERROR) {
                 free(sections);
-                DWARF_DBG_ERROR(dbg, err, DW_DLV_ERROR);
+                DWARF_DBG_ERROR(dbg, err, error);
             }
             /* No entry: new-to-us section, the normal case. */
             res = _dwarf_enter_section_in_de_debug_sections_array(dbg,
@@ -972,7 +978,7 @@ _dwarf_setup(Dwarf_Debug dbg, Dwarf_Error * error)
                     Fall through. */
             } else {
                 free(sections);
-                DWARF_DBG_ERROR(dbg, err, DW_DLV_ERROR);
+                DWARF_DBG_ERROR(dbg, err, error);
             }
 
             if (!found_match) {
@@ -997,7 +1003,7 @@ _dwarf_setup(Dwarf_Debug dbg, Dwarf_Error * error)
                         /* Something is wrong with the object file. */
                         free(sections);
                         DWARF_DBG_ERROR(dbg, DW_DLE_ELF_SECT_ERR,
-                            DW_DLV_ERROR);
+                            error);
                     }
                 }
             }
@@ -1096,7 +1102,7 @@ dwarf_object_init_b(Dwarf_Obj_Access_Interface_a* obj,
 
     if (!ret_dbg) {
         DWARF_DBG_ERROR(NULL,DW_DLE_DWARF_INIT_DBG_NULL,
-            DW_DLV_ERROR);
+            error);
     }
     /*  Non-null *ret_dbg will cause problems dealing with
         DW_DLV_ERROR */
@@ -1110,7 +1116,7 @@ dwarf_object_init_b(Dwarf_Obj_Access_Interface_a* obj,
     if (IS_INVALID_DBG(dbg)) {
         dwarf_finish(dbg);
         dbg = 0;
-        DWARF_DBG_ERROR(dbg, DW_DLE_DBG_ALLOC, DW_DLV_ERROR);
+        DWARF_DBG_ERROR(dbg, DW_DLE_DBG_ALLOC, error);
     }
     dbg->de_errhand = errhand;
     dbg->de_errarg = errarg;
@@ -1505,19 +1511,19 @@ do_decompress(Dwarf_Debug dbg,
             free(dest);
             _dwarf_malloc_section_free(section);
             _dw_empty_this_section(section);
-            DWARF_DBG_ERROR(dbg, DW_DLE_ZLIB_BUF_ERROR, DW_DLV_ERROR);
+            DWARF_DBG_ERROR(dbg, DW_DLE_ZLIB_BUF_ERROR, error);
         } else if (res == Z_MEM_ERROR) {
             free(dest);
             _dwarf_malloc_section_free(section);
             _dw_empty_this_section(section);
-            DWARF_DBG_ERROR(dbg, DW_DLE_ALLOC_FAIL, DW_DLV_ERROR);
+            DWARF_DBG_ERROR(dbg, DW_DLE_ALLOC_FAIL, error);
         } else if (res != Z_OK) {
             free(dest);
             _dwarf_malloc_section_free(section);
             _dw_empty_this_section(section);
             /* Probably Z_DATA_ERROR. */
             DWARF_DBG_ERROR(dbg, DW_DLE_ZLIB_DATA_ERROR,
-                DW_DLV_ERROR);
+                error);
         }
         if (dlen != destlen) {
             /*  The stream ended before filling dest,
@@ -1592,7 +1598,10 @@ _dwarf_load_section(Dwarf_Debug dbg,
             "DW_DLE_SECTION_ERROR: "
             " decompress failed. Section cannot be loaded. "
             "Likely corrupt object file.");
-        return DW_DLV_ERROR;
+        if (error) {
+            return DW_DLV_ERROR;
+        }
+        return DW_DLV_NO_ENTRY;
     }
     o = dbg->de_obj_file;
     /*  There is an elf convention that section index 0
@@ -1636,7 +1645,7 @@ _dwarf_load_section(Dwarf_Debug dbg,
         }
     }
     if (res == DW_DLV_ERROR) {
-        DWARF_DBG_ERROR(dbg, errc, DW_DLV_ERROR);
+        DWARF_DBG_ERROR(dbg, errc, error);
     }
 #if 0 /* Not changing error, too disruptive of regression tests. */
 Hold off on this, keep old error for the moment
@@ -1682,7 +1691,7 @@ Hold off on this, keep old error for the moment
             /*  Impossible. This makes no sense.
                 Corrupt object. */
             DWARF_DBG_ERROR(dbg, DW_DLE_COMPRESSED_EMPTY_SECTION,
-                DW_DLV_ERROR);
+                error);
         }
 #if defined(HAVE_ZLIB) && defined(HAVE_ZSTD)
         /*  This handles both malloc and mmap case.
@@ -1692,7 +1701,9 @@ Hold off on this, keep old error for the moment
         res = do_decompress(dbg,section,error);
         if (res != DW_DLV_OK) {
             /* if DW_DLV_ERROR, error already set */
-            return res;
+            if (error) {
+                return DW_DLV_ERROR;
+            }
         }
 #else /* !defined(HAVE_ZLIB) && defined(HAVE_ZSTD) */
         /* See notes on #issue 374 */
@@ -1721,7 +1732,7 @@ Hold off on this, keep old error for the moment
     res = o->ai_methods->om_relocate_a_section(o->ai_object,
         section->dss_index, dbg, &errc);
     if (res == DW_DLV_ERROR) {
-        DWARF_DBG_ERROR(dbg, errc, DW_DLV_ERROR);
+        DWARF_DBG_ERROR(dbg, errc, error);
     }
     return res;
 }
@@ -1895,7 +1906,7 @@ dwarf_get_section_info_by_name_a(Dwarf_Debug dbg,
             om_get_section_info(obj->ai_object,
             section_index, &doas, &errnum);
         if (res == DW_DLV_ERROR) {
-            DWARF_DBG_ERROR(dbg, errnum, DW_DLV_ERROR);
+            DWARF_DBG_ERROR(dbg, errnum, error);
         }
         if (res == DW_DLV_NO_ENTRY) {
             /* This should be impossible */
@@ -1983,7 +1994,7 @@ dwarf_get_section_info_by_index_a(Dwarf_Debug dbg,
         res = obj->ai_methods->om_get_section_info(obj->ai_object,
             section_index, &doas, &err);
         if (res == DW_DLV_ERROR){
-            DWARF_DBG_ERROR(dbg, err, DW_DLV_ERROR);
+            DWARF_DBG_ERROR(dbg, err, error);
         }
 
         if (section_addr) {

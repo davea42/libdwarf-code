@@ -285,8 +285,7 @@ dwarf_init_path_dl_a(const char *path,
         Dwarf_Alloc_Malloc;
 
     if (!ret_dbg) {
-        DWARF_DBG_ERROR(NULL,DW_DLE_DWARF_INIT_DBG_NULL,
-            DW_DLV_ERROR);
+        DWARF_DBG_ERROR(NULL,DW_DLE_DWARF_INIT_DBG_NULL, error);
     }
     /*  Non-null *ret_dbg will cause problems dealing with
         DW_DLV_ERROR */
@@ -372,8 +371,7 @@ dwarf_init_path_dl_a(const char *path,
     }
 
     if (fd == -1) {
-        DWARF_DBG_ERROR(NULL, DW_DLE_FILE_UNAVAILABLE,
-            DW_DLV_ERROR);
+        DWARF_DBG_ERROR(NULL, DW_DLE_FILE_UNAVAILABLE, error);
     }
 
     switch(ftype) {
@@ -428,12 +426,10 @@ dwarf_init_path_dl_a(const char *path,
         return res;
     }
     default:
-        _dwarf_closer(fd);
-        DWARF_DBG_ERROR(NULL, DW_DLE_FILE_WRONG_TYPE,
-            DW_DLV_ERROR);
-        /* Macro returns, cannot reach this line. */
+        break;
     }
-    /* Cannot reach this line */
+    _dwarf_closer(fd);
+    DWARF_DBG_ERROR(NULL, DW_DLE_FILE_WRONG_TYPE, error);
 }
 
 /*  New March 2017, this provides for reading
@@ -458,7 +454,7 @@ dwarf_init_b(int fd,
     int errcode = 0;
 
     if (!ret_dbg) {
-        DWARF_DBG_ERROR(NULL,DW_DLE_DWARF_INIT_DBG_NULL,DW_DLV_ERROR);
+        DWARF_DBG_ERROR(NULL,DW_DLE_DWARF_INIT_DBG_NULL,error);
     }
     /*  Non-null *ret_dbg will cause problems dealing with
         DW_DLV_ERROR */
@@ -473,7 +469,7 @@ dwarf_init_b(int fd,
     }
     if (res == DW_DLV_ERROR) {
         /* This macro does a return. */
-        DWARF_DBG_ERROR(NULL, DW_DLE_FILE_WRONG_TYPE, DW_DLV_ERROR);
+        DWARF_DBG_ERROR(NULL, DW_DLE_FILE_WRONG_TYPE, error);
     }
     switch(ftype) {
     case DW_FTYPE_ELF: {
@@ -518,7 +514,7 @@ dwarf_init_b(int fd,
         }
     default: break;
     }
-    DWARF_DBG_ERROR(NULL, DW_DLE_FILE_WRONG_TYPE, DW_DLV_ERROR);
+    DWARF_DBG_ERROR(NULL, DW_DLE_FILE_WRONG_TYPE, error);
     /* Macro above returns. cannot reach here. */
 }
 

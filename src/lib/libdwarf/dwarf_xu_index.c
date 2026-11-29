@@ -221,9 +221,17 @@ dwarf_get_xu_index_header(Dwarf_Debug dbg,
     }
     if (!sect->dss_data) {
         res = _dwarf_load_section(dbg, sect,error);
-        if (res != DW_DLV_OK) {
-            return res;
-        }
+        if (res == DW_DLV_ERROR) {
+            if(error) {
+                dwarf_dealloc_error(dbg,*error);
+                *error = 0;
+            }
+            return DW_DLV_NO_ENTRY;
+        } else if (res == DW_DLV_NO_ENTRY) {
+                /*  Sometimes GNU extension ( DWARF2-4)
+                    is simply missing a section named in fission */
+                return res;
+        }   
     }
 
     data = sect->dss_data;
@@ -626,15 +634,15 @@ _dwarf_find_xu_target_sec_size(Dwarf_Debug dbg,
         /*  Perhaps the section not yet loaded. */
         res = _dwarf_load_section(dbg,secptr,error);
         if (res == DW_DLV_ERROR) {
-            dwarf_dealloc_error(dbg,*error);
-            *error = 0;
+            if(error) {
+                dwarf_dealloc_error(dbg,*error);
+                *error = 0;
+            }
             return DW_DLV_NO_ENTRY;
-        } else {
-            if (res == DW_DLV_NO_ENTRY) {
+        } else if (res == DW_DLV_NO_ENTRY) {
                 /*  Sometimes GNU extension ( DWARF2-4)
                     is simply missing a section named in fission */
                 return res;
-            }
         }
     }
     *target_sec_size =secptr->dss_size;
