@@ -1,6 +1,35 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <dwarfbug>
 <dwbug>
+<dwid>DW202611-002</dwid>
+<cve></cve>
+<fuzzer>oss fuzz 591279913</fuzzer>
+<datereported>2026-11-26</datereported>
+<reportedby>David Korczynski</reportedby>
+<product>libdwarf</product>
+<vulnerability> Crash dereferencing NULL pointer
+</vulnerability>
+<description> In _dwarf_find_xu_target_sec_size()
+  libdwarf dereferenced a NULL pointer.
+  The test driver, fuzz/fuzz_macro_dwarf5.c was passing NULL
+  as Dwarf_Error * error, which is not a recommended practice
+  in libdwarf.  The test driver now passes a pointer to
+  a Dwarf_Error as it should. When reading badly corrupted
+  object files (such as the one referenced here)
+  code calling libdwarf must follow recommended
+  practice to avoid library crashes/segfaults.
+  Revised the doc/libdwarf.dox to make it clearer
+  that ignoring recommended practice can lead to crashes
+  when reading badly corrupted object files. See Errors
+  subsection.
+</description>
+<datefixed>2026-11-29</datefixed>
+<references> regressiontests/ossfuzz591279913/fuzz_macro_dwarf5-4671813937070080
+</references>
+<gitfixid>62839f4b0a818e620e235b261b3dee78e298ed13</gitfixid>
+<tarrelease></tarrelease>
+</dwbug>
+<dwbug>
 <dwid>DW202611-001</dwid>
 <cve></cve>
 <fuzzer>oss fuzz 590193532</fuzzer>

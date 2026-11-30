@@ -1,3 +1,27 @@
+id: DW202611-002
+fuzzer: oss fuzz 591279913
+datereported: 2026-11-26
+reportedby: David Korczynski
+vulnerability: Crash dereferencing NULL pointer
+product: libdwarf
+description: In _dwarf_find_xu_target_sec_size()
+  libdwarf dereferenced a NULL pointer. 
+  The test driver, fuzz/fuzz_macro_dwarf5.c was passing NULL
+  as Dwarf_Error * error, which is not a recommended practice
+  in libdwarf.  The test driver now passes a pointer to
+  a Dwarf_Error as it should. When reading badly corrupted
+  object files (such as the one referenced here)
+  code calling libdwarf must follow recommended
+  practice to avoid library crashes/segfaults.
+  Revised the doc/libdwarf.dox to make it clearer
+  that ignoring recommended practice can lead to crashes
+  when reading badly corrupted object files. See Errors
+  subsection.
+datefixed: 2026-11-29
+references: regressiontests/ossfuzz591279913/fuzz_macro_dwarf5-4671813937070080
+gitfixid: 62839f4b0a818e620e235b261b3dee78e298ed13
+tarrelease:
+endrec:  DW202611-002
 
 id: DW202611-001
 fuzzer: oss fuzz 590193532
@@ -17,7 +41,6 @@ description: A crash is likely.
   years. It's fairly recent for fuzzers to build Elf
   with inconsistent name ,type, and flags on one
   or more sections.
-
 datefixed: 2026-11-28
 references: regressiontests/ossfuzz590193532/fuzz_globals-4849281616642048
 gitfixid: 7350297ef0e56e06c5147e009d64bb33cbca7b9b
