@@ -1361,7 +1361,10 @@ do_decompress(Dwarf_Debug dbg,
     int res = DW_DLV_OK;
 
     endsection = basesrc + section->dss_size;
-    if (!strncmp("ZLIB",(const char *)src,4)) {
+    /*  dss_data holds exactly dss_size bytes, so only
+        look for the ZLIB marker when the section is long
+        enough to hold one. */
+    if (srclen >= 4 && !strncmp("ZLIB",(const char *)src,4)) {
     } else  if (flags & SHF_COMPRESSED) {
         switch(fieldsize) {
         case 4:

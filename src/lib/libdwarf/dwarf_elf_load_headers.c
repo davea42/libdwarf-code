@@ -203,7 +203,10 @@ _dwarf_do_decompress_elf(dwarf_elf_object_access_internals_t *ep,
     flags = psh->gh_flags;
 
     endsection = basesrc + srclen;
-    if (!strncmp("ZLIB",(const char *)basesrc,4)) {
+    /*  gh_content holds exactly gh_size bytes, so only
+        look for the ZLIB marker when the section is long
+        enough to hold one. */
+    if (srclen >= 4 && !strncmp("ZLIB",(const char *)basesrc,4)) {
     } else  if (flags & SHF_COMPRESSED) {
         switch(fieldsize) {
         case 4:
