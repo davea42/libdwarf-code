@@ -96,6 +96,10 @@ use libdwarf or dwarfdump.
     # in Ubuntu 20.04.
     optional add: cmake meson ninja doxygen
 
+    openSUSE:
+    sudo zypper install xz pkg-config libz1 zlib-devel libzstd1 libzstd-devel
+    optional add: cmake meson ninja doxygen
+
     FreeBSD:
     pkg install bash xz python3 gmake liblz4 zstd
     # libzstd is likely in /usr/local/lib and zstd.h
@@ -208,6 +212,12 @@ For FreeBSD configure, install additional packages:
     automake
     libtool
     pkgconf
+
+For openSUSE configure, install additional packages:
+    autoconf
+    automake
+    libtool
+    pkg-config
 
 Here we assume the source is in  a directory named
 /path/to/code
