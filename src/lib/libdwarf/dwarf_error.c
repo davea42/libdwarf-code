@@ -216,7 +216,7 @@ _dwarf_error_string(Dwarf_Debug dbg, Dwarf_Error * error,
     (meaning memory is nearly exhausted) */
 void _dwarf_error_append_string(Dwarf_Debug dbg, Dwarf_Error * error,
     char *msg)
-{ 
+{
     struct Dwarf_Error_s * errptr = 0;
     dwarfstring *existingmsg = 0;
 
@@ -240,7 +240,6 @@ void _dwarf_error_append_string(Dwarf_Debug dbg, Dwarf_Error * error,
     dwarfstring_append(existingmsg,msg);
 }
 
-
 Dwarf_Unsigned
 dwarf_errno(Dwarf_Error error)
 {
@@ -251,7 +250,7 @@ dwarf_errno(Dwarf_Error error)
 }
 
 /*  Returns a static string from a global table of
-    string pointers (or "Dwarf_Error value out of range")*/ 
+    string pointers (or "Dwarf_Error value out of range")*/
 char*
 dwarf_errmsg_by_number(Dwarf_Unsigned errornum )
 {

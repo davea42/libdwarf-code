@@ -264,11 +264,11 @@ print_entire_rangeslist(Dwarf_Debug dbg,
                 "entryname            "
                 "val1       val2 entrylen\n");
         }
-        if(code == DW_RLE_base_address) {
+        if (code == DW_RLE_base_address) {
             baseaddr = v1;
             print_single_rle(curoffset,
                 code,v1,v2,baseaddr,entrylen,goff);
-        } else if(code == DW_RLE_offset_pair) {
+        } else if (code == DW_RLE_offset_pair) {
             print_single_rle(curoffset,
                 code,v1,v2,baseaddr,entrylen,goff);
         } else {

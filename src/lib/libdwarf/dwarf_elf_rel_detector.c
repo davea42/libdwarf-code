@@ -248,7 +248,7 @@ _dwarf_is_64bit_abs_reloc(unsigned int type, unsigned machine,
     int * oflavor)
 {
     unsigned r = 0;
-    int flavor = DW_REL_ABS; 
+    int flavor = DW_REL_ABS;
 
     switch (machine) {
 #if defined(EM_MIPS) && defined (R_MIPS_64)

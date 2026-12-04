@@ -176,7 +176,7 @@ _mark_elf_decompress_failed(struct generic_shdr *psh)
     psh->gh_compressed_len = 0;
 
 }
-#if defined(HAVE_ZLIB) && defined(HAVE_ZSTD) 
+#if defined(HAVE_ZLIB) && defined(HAVE_ZSTD)
 /*  This is exclusively for reading .symtab and .symstr
     sections. See dwarf_elf_init() (do_decompress())
     for decompressing all
@@ -1689,7 +1689,7 @@ _dwarf_elf_load_a_relx_batch(
     relp = (char *)gsh->gh_content;
     if (relp) {
         /*  This is a case of a section which is
-            named .shstrings and yet has 
+            named .shstrings and yet has
             section type SHT_REL or SHT_RELA
             (for just one example).
             Corrupt Elf.

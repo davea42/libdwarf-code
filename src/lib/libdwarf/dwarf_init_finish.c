@@ -416,7 +416,7 @@ this_section_dwarf_relevant(const char *scn_name,
 }
 
 static void
-_dw_empty_this_section(struct Dwarf_Section_s *section) 
+_dw_empty_this_section(struct Dwarf_Section_s *section)
 {
     section->dss_data = 0;
     section->dss_size = 0;
@@ -1433,10 +1433,10 @@ do_decompress(Dwarf_Debug dbg,
         Dwarf_Small *ptr    = (Dwarf_Small *)src;
         Dwarf_Unsigned type = 0;
         Dwarf_Unsigned size = 0;
-        
+
         res = _dwarf_read_unaligned_ck_wrapper(dbg,
-              &type,ptr,DWARF_32BIT_SIZE,endsection,
-              error);
+            &type,ptr,DWARF_32BIT_SIZE,endsection,
+            error);
         if (res == DW_DLV_ERROR) {
             _dwarf_malloc_section_free(section);
             _dw_empty_this_section(section);
@@ -1446,8 +1446,8 @@ do_decompress(Dwarf_Debug dbg,
             and the 4 bytes of zeros */
         ptr += fieldsize;
         res = _dwarf_read_unaligned_ck_wrapper(dbg,
-              &size,ptr,fieldsize,endsection,
-              error);
+            &size,ptr,fieldsize,endsection,
+            error);
         if (res == DW_DLV_ERROR) {
             _dwarf_malloc_section_free(section);
             _dw_empty_this_section(section);
@@ -1496,7 +1496,7 @@ do_decompress(Dwarf_Debug dbg,
     destlen = uncompressed_len;
     dest = malloc(destlen);
     if (!dest) {
-         _dwarf_malloc_section_free(section);
+        _dwarf_malloc_section_free(section);
         _dw_empty_this_section(section);
         _dwarf_error_string(dbg, error,
             DW_DLE_ALLOC_FAIL,

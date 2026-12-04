@@ -1145,9 +1145,9 @@ _dwarf_get_abbrev_for_code(Dwarf_CU_Context context,
 }
 
 /*  Initial tests:
-        areaptr not NULL,
-        areaptr <= strptr,
-        strptr < areaendptr,
+    areaptr not NULL,
+    areaptr <= strptr,
+    strptr < areaendptr,
     and return DW_DLV_ERROR if a check fails.
 
     de_assume_string_in_bounds is an option available

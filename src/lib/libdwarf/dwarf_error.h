@@ -42,12 +42,10 @@ void _dwarf_error_string(Dwarf_Debug dbg, Dwarf_Error * error,
 void _dwarf_error_append_string(Dwarf_Debug dbg, Dwarf_Error * error,
     char *msg);
 
-
-
 /*  Used when interfacing with lower, object specific code,
-    which has an error value but no Dwarf_Error in the interface. 
+    which has an error value but no Dwarf_Error in the interface.
     If things are everely damaged  and no *error could be created
-    we must not return DW_DLV_ERROR. 
+    we must not return DW_DLV_ERROR.
     The er provided by the caller *must* have value 0, else there
     will almost surely be a memory leak.  */
 #define DWARF_DBG_ERROR(dbg,errval,er)       \
@@ -55,8 +53,7 @@ void _dwarf_error_append_string(Dwarf_Debug dbg, Dwarf_Error * error,
         if (0 == (er)) {                     \
             return DW_DLV_NO_ENTRY;          \
         }                                    \
-        return DW_DLV_ERROR;                 
-
+        return DW_DLV_ERROR;
 
 #define DE_STANDARD 0 /* Normal alloc attached to dbg. */
 #define DE_STATIC 1   /* Using global static var */

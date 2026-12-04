@@ -133,7 +133,7 @@ impossible_formcount(Dwarf_Unsigned iv)
 {
     mf_small_type localiv = (mf_small_type)iv;
     if (localiv != iv) {
-         return TRUE;
+        return TRUE;
     }
     return FALSE;
 }
@@ -1046,12 +1046,12 @@ read_operands_table(Dwarf_Macro_Context macro_context,
             dwarfstring m;
             dwarfstring_constructor(&m);
             dwarfstring_append_printf_u(&m,
-               "DW_DLE_MACRO_OFFSET_BAD as formcount "
-               "is too large 0x%x to be meaningful"
-               " skimming in read_operands_table()" ,
-               formcount);
+                "DW_DLE_MACRO_OFFSET_BAD as formcount "
+                "is too large 0x%x to be meaningful"
+                " skimming in read_operands_table()" ,
+                formcount);
             _dwarf_error_string(dbg, error, DW_DLE_MACRO_OFFSET_BAD,
-               dwarfstring_string(&m));
+                dwarfstring_string(&m));
             dwarfstring_destructor(&m);
             return DW_DLV_ERROR;
         }
@@ -1094,33 +1094,33 @@ read_operands_table(Dwarf_Macro_Context macro_context,
         DECODE_LEB128_UWORD_CK(macro_data,formcount,
             dbg, error, endptr);
         if (impossible_formcount(formcount)) {
-            /*  formcount too large to fit in mf_formcount.  
+            /*  formcount too large to fit in mf_formcount.
                 so this is a basic sanity check. */
             dwarfstring m;
             dwarfstring_constructor(&m);
             dwarfstring_append_printf_u(&m,
-               "DW_DLE_MACRO_OFFSET_BAD as formcount "
-               "is too large 0x%x to be meaningful"
-               " in read_operands_table()",
-               formcount);
+                "DW_DLE_MACRO_OFFSET_BAD as formcount "
+                "is too large 0x%x to be meaningful"
+                " in read_operands_table()",
+                formcount);
             _dwarf_error_string(dbg, error, DW_DLE_MACRO_OFFSET_BAD,
-               dwarfstring_string(&m));
+                dwarfstring_string(&m));
             dwarfstring_destructor(&m);
             return DW_DLV_ERROR;
         }
         curformentry->mf_formcount = (Dwarf_Small)formcount;
         if (curformentry->mf_formcount != formcount) {
-            /*  formcount too large to fit in mf_formcount.  
+            /*  formcount too large to fit in mf_formcount.
                 so this is a basic sanity check. */
             _dwarf_error_string(dbg, error, DW_DLE_MACRO_OFFSET_BAD,
-               "DW_DLE_MACRO_OFFSET_BAD as formcount "
-               "is too large to be meaningful");
+                "DW_DLE_MACRO_OFFSET_BAD as formcount "
+                "is too large to be meaningful");
             return DW_DLV_ERROR;
         }
         if (formcount >= (Dwarf_Unsigned)(endptr - macro_data)) {
             _dwarf_error_string(dbg, error, DW_DLE_MACRO_OFFSET_BAD,
-               "DW_DLE_MACRO_OFFSET_BAD as formcount "
-               "is larger than the space to read the forms from");
+                "DW_DLE_MACRO_OFFSET_BAD as formcount "
+                "is larger than the space to read the forms from");
             return DW_DLV_ERROR;
         }
         curformentry->mf_code = opcode_number;
