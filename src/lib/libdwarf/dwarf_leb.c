@@ -202,6 +202,17 @@ dwarf_decode_leb128(char * leb128,
                 maybe some padding high-end byte zeroes
                 that we can ignore. */
             if (!b) {
+                if (!(byte & MORE_BYTES)) {
+                    /*  A padding byte with no continuation
+                        bit: the leb ends here. */
+                    if (leb128_length) {
+                        *leb128_length = byte_length;
+                    }
+                    if (outval) {
+                        *outval = number;
+                    }
+                    return DW_DLV_OK;
+                }
                 if (byte_length >= BYTESLEBMAX) {
                     /*  Erroneous input.  */
                     if (leb128_length) {
@@ -214,16 +225,6 @@ dwarf_decode_leb128(char * leb128,
                     BYTESLEBMAX is not a large value */
                 shift += 7;
                 if (leb128 >=endptr ) {
-                    if (leb128 == endptr && !byte) {
-                        /* Meaning zero bits a padding byte */
-                        if (leb128_length) {
-                            *leb128_length = byte_length;
-                        }
-                        if (outval) {
-                            *outval = number;
-                        }
-                        return DW_DLV_OK;
-                    }
                     return DW_DLV_ERROR;
                 }
                 ++byte_length;
