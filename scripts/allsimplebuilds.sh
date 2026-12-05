@@ -15,7 +15,7 @@ then
 fi
 
 spath=`pwd`
-d=2.3.4
+d=2.3.5
 tpath="/tmp/allsimple-v$d"
 bbase=$tpath
 tbase="/tmp/allsimpleinstalled-v$d"

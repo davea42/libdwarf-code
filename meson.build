@@ -1,5 +1,5 @@
 project('libdwarf', ['c','cpp'],
-  version: '2.3.4',
+  version: '2.3.5',
   default_options : [
     'buildtype=debugoptimized',
     'warning_level=3',

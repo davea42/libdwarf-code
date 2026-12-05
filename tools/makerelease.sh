@@ -4,7 +4,7 @@
 # It uses configure and computes values we put
 # in www.prevanders.net/dwarf.html 
 
-d=2.3.4
+d=2.3.5
 chkres() {
 r=$1
 m=$2
@@ -56,9 +56,8 @@ echo "Do dwarf.html and doc/libdwarf.dox have latest?"
 echo "Now do by hand:"
 echo "git tag -a v$d  -m Release=$d"
 echo "git tag -a libdwarf-$d  -m Release=$d"
-echo "now push the tags:"
-echo "git push origin libdwarf-$d"  
-echo "git push origin v$d"    
+echo "now push both the tags:"
+echo "git push --tags"  
 echo "Then to verify tags match main:"
 echo "git diff main v$d --name-status"
 echo "git diff main libdwarf-$d --name-status"
