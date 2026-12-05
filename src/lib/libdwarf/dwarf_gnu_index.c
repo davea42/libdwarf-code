@@ -471,7 +471,8 @@ fill_in_blocks(Dwarf_Gnu_Index_Head head,
             two offset-size values and the four zero
             bytes ending the entry list. Anything
             shorter cannot be a real block and would
-            make the entry length below wrap. */
+            make the entry length below wrap. 
+            github PR #392 */
         if (length < ((2 + (2*offsetsize)) + 4)) {
             build_errm_one_num(dbg,is_for_pubnames,
                 ": block"
