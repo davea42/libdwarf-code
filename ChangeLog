@@ -1,3 +1,94 @@
+2026-12-05:  David Anderson
+    commit 7f75cdba286ec179c3e058ff99b28eb377ccad89
+
+    Mention tar release 2.3.4
+            modified:   bugxml/data.txt
+    Normal update
+            modified:   bugxml/dwarfbug.html
+            modified:   bugxml/dwarfbug.xml
+            modified:   bugxml/dwarfbuglohi.html
+
+2026-12-05:  David Anderson
+    commit 8f17f70946da307fd8158cb3f60c82057d831476
+
+    Updated version to 2.3.5 and
+    make rebuild
+    to update the version comments in some headers.
+            modified:   CMakeLists.txt
+            modified:   configure.ac
+            modified:   doc/libdwarf.dox
+            modified:   doc/libdwarfp.mm
+            modified:   meson.build
+            modified:   scripts/allsimplebuilds.sh
+            modified:   src/bin/dwarfdump/dwarfdump-af-table-ext.h
+            modified:   src/bin/dwarfdump/dwarfdump-af-table-std.h
+            modified:   src/bin/dwarfdump/dwarfdump-ta-ext-table.h
+            modified:   src/bin/dwarfdump/dwarfdump-ta-table.h
+            modified:   src/bin/dwarfdump/dwarfdump-tt-ext-table.h
+            modified:   src/bin/dwarfdump/dwarfdump-tt-table.h
+            modified:   src/lib/libdwarf/dwarf_lname_version.c
+            modified:   src/lib/libdwarf/dwarf_names.c
+            modified:   src/lib/libdwarf/libdwarf.h
+    Simplified pushing multiple tags at once.
+            modified:   tools/makerelease.sh
+
+2026-12-04:  David Anderson
+    commit 9fe92456533379acb87f11ce6fe00ff9f7bfbe18
+
+    Fixing indents and removing trailing whitespace.
+            modified:   src/bin/dwarfdump/print_rnglists.c
+            modified:   src/lib/libdwarf/dwarf_elf_load_headers.c
+            modified:   src/lib/libdwarf/dwarf_elf_rel_detector.c
+            modified:   src/lib/libdwarf/dwarf_error.c
+            modified:   src/lib/libdwarf/dwarf_error.h
+            modified:   src/lib/libdwarf/dwarf_init_finish.c
+            modified:   src/lib/libdwarf/dwarf_macro5.c
+            modified:   src/lib/libdwarf/dwarf_util.c
+            modified:   src/lib/libdwarf/dwarf_xu_index.c
+
+2026-12-02:  David Anderson
+    commit 07a5e24956d74d050e5f1919062413027ff05e96
+    Merge: 6277ba8f 0331530a
+
+    Merge branch 'main' of https://github.com/davea42/libdwarf-code
+
+    Enhancing wording in README.md
+
+2026-12-02:  Avinesh Kumar
+    commit 0331530a1ab00c4e2d75be69093eecd7898b853b
+
+    Document openSUSE build requirements and autotools packages. (#391)
+
+    The README lists Ubuntu and FreeBSD requirements, so add the
+    openSUSE equivalent zypper lines in both places.
+
+2026-12-01:  David Anderson
+    commit 6277ba8f2b795f02bfc7f7724c2aa8b1aaec6196
+
+    Now December.
+            modified:   bugxml/dwarfbug.html
+            modified:   bugxml/dwarfbuglohi.html
+
+2026-12-01:  arshsmith
+    commit 685c405158299e83110985d35621875a821c9b9d
+
+    check section length before the ZLIB marker compare (#389)
+
+2026-11-30:  David Anderson
+    commit 8cc576b2e56ce32225dd15ead40ecb0deec370a4
+
+    New bug report oss fuzz documented.
+            modified:   bugxml/data.txt
+            modified:   bugxml/dwarfbug.html
+            modified:   bugxml/dwarfbug.xml
+            modified:   bugxml/dwarfbuglohi.html
+
+2026-11-29:  David Anderson
+    commit 1a94c3f9ca7298eefc73374949f0dc43cbf17721
+
+    Bringing ChangeLog up to date.
+            modified:   ChangeLog
+
 2026-11-29:  David Anderson
     commit 6531fad0579f0eef8bd31dc97ec653ffca63346b
     Merge: 2233f53c f3533e63
