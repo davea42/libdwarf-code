@@ -205,8 +205,9 @@ is_define_op(unsigned int operator)
     case DW_MACRO_define_sup:
     case DW_MACRO_define_strp:
         return TRUE;
+    default:
+        return FALSE;
     }
-    return FALSE;
 }
 
 static void
@@ -1065,6 +1066,10 @@ print_macro_ops(Dwarf_Debug dbg,
             }
             break;
             }
+        default:
+            printf("ERROR: Unknown macro operator 0x%x\n",
+                macro_operator); 
+            break;
         } /*  End switch(macro_operator) */
         esb_destructor(&mtext);
     }
