@@ -467,6 +467,18 @@ fill_in_blocks(Dwarf_Gnu_Index_Head head,
                 length,error);
             return DW_DLV_ERROR;
         }
+        /*  A block length counts the two byte version,
+            two offset-size values and the four zero
+            bytes ending the entry list. Anything
+            shorter cannot be a real block and would
+            make the entry length below wrap. */
+        if (length < ((2 + (2*offsetsize)) + 4)) {
+            build_errm_one_num(dbg,is_for_pubnames,
+                ": block"
+                " length %" DW_PR_DUu " is too small",
+                length,error);
+            return DW_DLV_ERROR;
+        }
         /*  offsetsize will be set to a constant
             of either 4 or 8 by READ_AREA_LENGTH_CK.
             So any check for a usable offsetsize
