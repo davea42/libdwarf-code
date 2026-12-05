@@ -20,7 +20,8 @@ description: In _dwarf_find_xu_target_sec_size()
 datefixed: 2026-11-29
 references: regressiontests/ossfuzz591279913/fuzz_macro_dwarf5-4671813937070080
 gitfixid: 62839f4b0a818e620e235b261b3dee78e298ed13
-tarrelease:
+tarrelease: libdwarf-2.3.4.tar.xz
+
 endrec:  DW202611-002
 
 id: DW202611-001
@@ -44,7 +45,7 @@ description: A crash is likely.
 datefixed: 2026-11-28
 references: regressiontests/ossfuzz590193532/fuzz_globals-4849281616642048
 gitfixid: 7350297ef0e56e06c5147e009d64bb33cbca7b9b
-tarrelease:
+tarrelease: libdwarf-2.3.4.tar.xz
 endrec:  DW202611-001
 
 
@@ -64,7 +65,7 @@ description: A crash is likely.
 datefixed: 2026-10-22
 references: regressiontests/debugaddrIssue336/
 gitfixid: 71f04013ddc2a3c88b9e25a4162ee2824741b593
-tarrelease: 
+tarrelease:  libdwarf-2.3.4.tar.xz
 endrec:  DW202610-001
 
 

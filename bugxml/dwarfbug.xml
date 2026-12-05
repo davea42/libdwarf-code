@@ -27,7 +27,7 @@
 <references> regressiontests/ossfuzz591279913/fuzz_macro_dwarf5-4671813937070080
 </references>
 <gitfixid>62839f4b0a818e620e235b261b3dee78e298ed13</gitfixid>
-<tarrelease></tarrelease>
+<tarrelease>libdwarf-2.3.4.tar.xz</tarrelease>
 </dwbug>
 <dwbug>
 <dwid>DW202611-001</dwid>
@@ -55,7 +55,7 @@
 <references> regressiontests/ossfuzz590193532/fuzz_globals-4849281616642048
 </references>
 <gitfixid>7350297ef0e56e06c5147e009d64bb33cbca7b9b</gitfixid>
-<tarrelease></tarrelease>
+<tarrelease>libdwarf-2.3.4.tar.xz</tarrelease>
 </dwbug>
 <dwbug>
 <dwid>DW202610-001</dwid>
@@ -77,7 +77,7 @@
 <references> regressiontests/debugaddrIssue336/
 </references>
 <gitfixid>71f04013ddc2a3c88b9e25a4162ee2824741b593</gitfixid>
-<tarrelease></tarrelease>
+<tarrelease>libdwarf-2.3.4.tar.xz</tarrelease>
 </dwbug>
 <dwbug>
 <dwid>DW202605-008</dwid>
