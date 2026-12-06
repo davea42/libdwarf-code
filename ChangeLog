@@ -1,3 +1,50 @@
+2026-12-06:  David Anderson
+    commit eeae2f83557c5d43f49883ef185e6aa0b88879c6
+    Merge: 08836cf0 0d64a147
+
+    Merge branch 'main' of https://github.com/davea42/libdwarf-code
+    Merging a sanity check into dwarf_util.c
+    an offset into .debug_info (from a .debug_gnu_pubnames
+    section) can be larger than the .debug_info
+    section and if large enough could lead to
+    overflow when added to a pointer.
+
+    github Pull Request #393
+
+2026-12-06:  Mounika2456
+    commit 0d64a1471f1cf97d31aa0d93434d0bfa6d69466a
+
+    bound the cu header offset in _dwarf_length_of_cu_header (#393)
+
+2026-12-05:  David Anderson
+    commit 08836cf0aff9f77878faa6bc602541894dca30cb
+
+    Two switch statements were missing default:
+            modified:   print_macro.c
+
+2026-12-05:  David Anderson
+    commit a57b0ebe51f688f16d7c75686bb76c5c1364b1b9
+
+    Added ref to github PR in the relevant comment.
+            modified:   dwarf_gnu_index.c
+
+2026-12-06:  arshsmith
+    commit f52a84088d19e1a4fb9f03d1e8a2810fdd5194a5
+
+    reject an undersized gnu index block length in fill_in_blocks (#392)
+
+    fill_in_blocks() derives a block's entry length by subtracting the
+    fixed fields from the block length without checking that the length
+    covers them, so a .debug_gnu_pubnames block length of 4 through 13
+    wraps the subtraction and the bounds check below it cannot reject
+    anything. Add the minimum that the counting pass already implies.
+
+2026-12-05:  David Anderson
+    commit 6c5ad59892f99f21e9d8d34db0e4000bb24108a7
+
+    Now up to date.
+            modified:   ChangeLog
+
 2026-12-05:  David Anderson
     commit 7f75cdba286ec179c3e058ff99b28eb377ccad89
 
