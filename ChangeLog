@@ -1,4 +1,27 @@
 2026-12-06:  David Anderson
+    commit 6b0e5493a2adc0ab7d3b1caa6da2e5155f83056f
+
+    A change in zlib means it is advisable to
+    change our cmake build.
+    A discussion of the issues is in github Issue #390.
+    See 'target_link_libraries(dwarf-static ...' here.
+
+            modified:   src/lib/libdwarf/CMakeLists.txt
+
+2026-12-06:  David Anderson
+    commit b09a0868aa01bbdf54120842a477de4f795a3747
+
+    Shortened line lengths in one bug fix report commentary.
+    Personal taste...
+            modified:   ChangeLog
+
+2026-12-06:  David Anderson
+    commit 8094a5827954c5bc2b02ddfe8b2f7f04e8bb026b
+
+    Now reflects latest fixes.
+            modified:   ChangeLog
+
+2026-12-06:  David Anderson
     commit eeae2f83557c5d43f49883ef185e6aa0b88879c6
     Merge: 08836cf0 0d64a147
 
