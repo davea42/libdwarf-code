@@ -1245,12 +1245,28 @@ _dwarf_length_of_cu_header(Dwarf_Debug dbg,
     Dwarf_Small *section_start =
         is_info? dbg->de_debug_info.dss_data:
             dbg->de_debug_types.dss_data;
-    Dwarf_Small *cuptr = section_start + offset;
     Dwarf_Unsigned section_length =
         is_info? dbg->de_debug_info.dss_size:
             dbg->de_debug_types.dss_size;
-    Dwarf_Small * section_end_ptr =
-        section_start + section_length;
+    Dwarf_Small *cuptr = 0;
+    Dwarf_Small *section_end_ptr = 0;
+
+    /*  An offset at or past the section end leaves no room for a cu
+        header, and section_start+offset would wrap the pointer back
+        below the section, where the READ_UNALIGNED_CK end test no
+        longer catches it. dwarf_get_abbrev() already rejects an
+        out-of-range offset before forming the pointer; do the same
+        here. This offset arrives straight from a .debug_gnu_pubnames
+        block via dwarf_get_cu_die_offset_given_cu_header_offset_b. */
+    if (offset >= section_length) {
+        _dwarf_error_string(dbg, error, DW_DLE_OFFSET_BAD,
+            "DW_DLE_OFFSET_BAD: a cu header offset is at or past "
+            "the end of its section, so no cu header can be present "
+            "there. Corrupt DWARF.");
+        return DW_DLV_ERROR;
+    }
+    cuptr = section_start + offset;
+    section_end_ptr = section_start + section_length;
 
     READ_AREA_LENGTH_CK(dbg, length, Dwarf_Unsigned,
         cuptr, local_length_size, local_extension_size,
