@@ -1236,6 +1236,11 @@
 
     We list these with newest first.
 
+    <b>Changes 2.3.4 to 2.3.5</b>
+
+    No API change. Fixing very old bugs,
+    including bugs reading leb numbers.
+
     <b>Changes 2.3.3 to 2.3.4</b>
 
     No API change.  Fixed many bugs found by contributors
