@@ -429,6 +429,16 @@ static unsigned char negv7b[] = {
 0x80, 0x80, 0x80, 0x80,
 0x80, 0x80, 0x80, 0x80,0x40
 };
+/*  v7b with one more section byte after the leb.
+    The leb is complete at the zero byte and the 0x05
+    is the start of whatever field follows it. */
+static unsigned char v7c[] = {
+0x81, 0x80, 0x80, 0x80,
+0x80, 0x80, 0x80, 0x80,
+0x80, 0x80, 0x80, 0x80,
+0x80, 0x80, 0x80, 0x80,0,
+0x05
+};
 /* padding exceeds our chosen max */
 static unsigned char v8[] = {
 0x81, 0x80, 0x80, 0x80,
@@ -662,6 +672,31 @@ specialtests(void)
         printf("FAIL unsigned decode special v7b decode len got %u "
             "vs expected %u  line:%d\n",
             (unsigned)decodelen,vlen,__LINE__);
+        ++errcnt;
+    }
+
+    vlen = sizeof(v7c)/sizeof(char);
+    res = dwarf_decode_leb128((char *)v7c,
+        &decodelen,
+        &udecodeval,
+        (char *)(&v7c[vlen]));
+    if (res == DW_DLV_ERROR) {
+        printf("FAIL unsigned decode special v7c "
+            "unexpected error output %d\n",
+            __LINE__);
+        ++errcnt;
+    }
+    if (udecodeval != 1) {
+        printf("FAIL unsigned decode special v7c value "
+            "check got %llu "
+            "vs expected %u  line:%d\n",
+            udecodeval,1,__LINE__);
+        ++errcnt;
+    }
+    if (decodelen != (vlen-1)) {
+        printf("FAIL unsigned decode special v7c decode len got %u "
+            "vs expected %u  line:%d\n",
+            (unsigned)decodelen,vlen-1,__LINE__);
         ++errcnt;
     }
 
