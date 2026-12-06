@@ -31,13 +31,16 @@
 2026-12-06:  arshsmith
     commit f52a84088d19e1a4fb9f03d1e8a2810fdd5194a5
 
-    reject an undersized gnu index block length in fill_in_blocks (#392)
+    reject an undersized gnu index block length in fill_in_blocks
+    (#392)
 
-    fill_in_blocks() derives a block's entry length by subtracting the
-    fixed fields from the block length without checking that the length
-    covers them, so a .debug_gnu_pubnames block length of 4 through 13
-    wraps the subtraction and the bounds check below it cannot reject
-    anything. Add the minimum that the counting pass already implies.
+    fill_in_blocks() derives a block's entry length by
+    subtracting the fixed fields from the block length
+    without checking that the length covers them, so a
+    .debug_gnu_pubnames block length of 4 through 13 wraps
+    the subtraction and the bounds check below it cannot
+    reject anything. Add the minimum that the counting pass
+    already implies.
 
 2026-12-05:  David Anderson
     commit 6c5ad59892f99f21e9d8d34db0e4000bb24108a7
