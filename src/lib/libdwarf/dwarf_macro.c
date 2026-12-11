@@ -403,12 +403,15 @@ dwarf_get_macro_details(Dwarf_Debug dbg,
     space_used = 0;
     return_data = pdata = (Dwarf_Small *)_dwarf_get_alloc(
         dbg, DW_DLA_STRING, space_needed);
-    latest_str_loc = pdata + string_offset;
     if (pdata == 0) {
         free_macro_stack(dbg,&msdata);
         _dwarf_error(dbg, error, DW_DLE_DEBUG_MACRO_MALLOC_SPACE);
         return DW_DLV_ERROR;
     }
+    /*  The strings follow the array of Dwarf_Macro_Details,
+        so the string area is space_needed - string_offset
+        bytes long, not space_needed. */
+    latest_str_loc = pdata + string_offset;
     pnext = macro_base + macro_offset;
 
     done = 0;
@@ -468,7 +471,8 @@ dwarf_get_macro_details(Dwarf_Debug dbg,
             }
             slen = (unsigned long)strlen((char *) pnext) + 1;
             _dwarf_safe_strcpy((char *)latest_str_loc,
-                (size_t)(space_needed - space_used),
+                (size_t)(space_needed - string_offset -
+                space_used),
                 (const char *)pnext,slen-1);
             pdmd->dmd_macro = (char *) latest_str_loc;
             latest_str_loc += slen;
