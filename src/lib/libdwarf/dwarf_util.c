@@ -963,8 +963,7 @@ _dwarf_get_abbrev_for_code(Dwarf_CU_Context context,
 #endif
         newht->tb_total_abbrev_count = 0;
         newht->tb_entries =
-            (Dwarf_Abbrev_List *)
-            calloc(newht->tb_table_entry_count,
+            (Dwarf_Abbrev_List *) calloc(newht->tb_table_entry_count,
                 sizeof(Dwarf_Abbrev_List));
         if (!newht->tb_entries) {
             free(newht);

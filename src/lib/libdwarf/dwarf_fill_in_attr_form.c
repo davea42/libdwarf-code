@@ -104,7 +104,7 @@ _dwarf_fill_in_attr_form_abtable(Dwarf_CU_Context context,
     }
     if (abbrev_list->abl_implicit_const_count > 0) {
         abbrev_list->abl_implicit_const = (Dwarf_Signed *)
-        calloc(abbrev_list->abl_abbrev_count,
+            calloc(abbrev_list->abl_abbrev_count,
             sizeof(Dwarf_Signed));
         if (!abbrev_list->abl_implicit_const) {
             build_alloc_ab_error(dbg,abbrev_list->abl_abbrev_count,

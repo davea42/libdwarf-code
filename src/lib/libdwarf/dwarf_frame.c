@@ -1846,13 +1846,13 @@ _dwarf_initialize_frame_table(Dwarf_Debug dbg,
     rules  = (Dwarf_Regtable_Entry3*)
         calloc((size_t)table_real_data_size,
             sizeof(Dwarf_Regtable_Entry3));
-    rt->rt3_reg_table_size = (Dwarf_Half)table_real_data_size;
     if (!rules) {
         free(rt);
         fr->fr_regtable = 0;
         _dwarf_error(dbg, error, DW_DLE_ALLOC_FAIL);
         return DW_DLV_ERROR;
     }
+    rt->rt3_reg_table_size = (Dwarf_Half)table_real_data_size;
     rt->rt3_rules = rules;
     return DW_DLV_OK;
 }

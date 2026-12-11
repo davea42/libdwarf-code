@@ -609,6 +609,12 @@ _dwarf_get_fde_list_internal(Dwarf_Debug dbg, Dwarf_Cie ** cie_data,
     if (cie_count > 0) {
         cie_list_ptr = (Dwarf_Cie *)
             _dwarf_get_alloc(dbg, DW_DLA_LIST, cie_count);
+        if (cie_list_ptr == NULL) {
+            _dwarf_dealloc_fde_cie_list_internal(head_fde_ptr,
+                head_cie_ptr);
+            _dwarf_error(dbg, error, DW_DLE_ALLOC_FAIL);
+            return DW_DLV_ERROR;
+        }
     } else {
         if (fde_count > 0) {
             _dwarf_dealloc_fde_cie_list_internal(head_fde_ptr,
@@ -619,12 +625,6 @@ _dwarf_get_fde_list_internal(Dwarf_Debug dbg, Dwarf_Cie ** cie_data,
         _dwarf_dealloc_fde_cie_list_internal(head_fde_ptr,
             head_cie_ptr);
         return DW_DLV_NO_ENTRY;
-    }
-    if (cie_list_ptr == NULL) {
-        _dwarf_dealloc_fde_cie_list_internal(head_fde_ptr,
-            head_cie_ptr);
-        _dwarf_error(dbg, error, DW_DLE_ALLOC_FAIL);
-        return DW_DLV_ERROR;
     }
     if (!head_cie_ptr) {
         /*  Should be impossible. */

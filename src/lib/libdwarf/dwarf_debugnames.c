@@ -580,11 +580,15 @@ read_a_name_table_header(Dwarf_Dnames_Head dn,
     totaloffset += augmentation_string_size;
     usedspace += augmentation_string_size;
     curptr += augmentation_string_size;
-    dn->dn_augmentation_string_size = augmentation_string_size;
     if (curptr >= end_dnames) {
-        _dwarf_error(dbg, error,DW_DLE_DEBUG_NAMES_HEADER_ERROR);
+        _dwarf_error_string(dbg, error,
+            DW_DLE_DEBUG_NAMES_HEADER_ERROR,
+            "DW_DLE_DEBUG_NAMES_HEADER_ERROR: "
+            "augmentation string size seems to "
+            " run off the end of the section inappropriately"); 
         return DW_DLV_ERROR;
     }
+    dn->dn_augmentation_string_size = augmentation_string_size;
 
     dn->dn_version = version;
     dn->dn_abbrev_table_size = abbrev_table_size;
@@ -599,6 +603,14 @@ read_a_name_table_header(Dwarf_Dnames_Head dn,
 
         dn->dn_augmentation_string = calloc(1,
             augmentation_string_size + 1);
+        if (dn->dn_augmentation_string == 0) {
+            _dwarf_error_string(dbg, error,
+                DW_DLE_DEBUG_NAMES_HEADER_ERROR,
+                "DW_DLE_DEBUG_NAMES_HEADER_ERROR: "
+                " Allocation for an augmentation string"
+                " failed");
+            return DW_DLV_ERROR;
+        }
         /* Ensures a final NUL byte */
         _dwarf_safe_strcpy(dn->dn_augmentation_string,
             len +1,str_utf8, len);

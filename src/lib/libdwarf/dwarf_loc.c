@@ -698,10 +698,10 @@ _dwarf_fill_in_locdesc_op_c(Dwarf_Debug dbg,
         plast= &(new_loc->lc_next);
         offset = nextoffset;
     }
+    new_loc = head_loc;
     block_loc =
         (Dwarf_Loc_Expr_Op ) _dwarf_get_alloc(dbg,
         DW_DLA_LOC_BLOCK_C, op_count);
-    new_loc = head_loc;
     if (!block_loc) {
         _dwarf_error(dbg, error, DW_DLE_ALLOC_FAIL);
         for (i = 0; i < op_count; i++) {

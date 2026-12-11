@@ -2464,8 +2464,11 @@ _dwarf_next_die_info_ptr(Dwarf_Byte_Ptr die_info_ptr,
     DECODE_LEB128_UWORD_CK(info_ptr, utmp,dbg,error,die_info_end);
     abbrev_code = (Dwarf_Unsigned) utmp;
     if (abbrev_code == 0) {
-        /*  Should never happen. Tested before we got here. */
-        _dwarf_error(dbg, error, DW_DLE_NEXT_DIE_PTR_NULL);
+        /*  Should never happen except in corrupted DWARF. */
+        _dwarf_error_string(dbg, error, DW_DLE_NEXT_DIE_PTR_NULL,
+            "DW_DLE_NEXT_DIE_PTR_NULL: "
+            "The abbreviation code for a DIE we are reading "
+            "is zero, not a valid abbreviation number");
         return DW_DLV_ERROR;
     }
     lres = _dwarf_get_abbrev_for_code(cu_context, abbrev_code,

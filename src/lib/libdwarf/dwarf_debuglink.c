@@ -333,7 +333,7 @@ dwarfstring_list_add_new(struct dwarfstring_list_s * base_entry,
 
     if (prev) {
         next = ( struct dwarfstring_list_s *)
-        malloc(sizeof(struct dwarfstring_list_s));
+            malloc(sizeof(struct dwarfstring_list_s));
         if (!next) {
             *errcode = DW_DLE_ALLOC_FAIL;
             return DW_DLV_ERROR;
@@ -730,13 +730,13 @@ _dwarf_construct_linkedto_path(
         pointerarraysize += sizeof(void *);
         totalareasize = pointerarraysize + sumstringlengths +8;
         resultfullstring = (char **)malloc(totalareasize);
-        setstrindex = pointerarraysize;
         if (!resultfullstring) {
             dwarfstring_list_destructor(&base_dwlist);
             destruct_js(&joind);
             *errcode = DW_DLE_ALLOC_FAIL;
             return DW_DLV_ERROR;
         }
+        setstrindex = pointerarraysize;
         memset(resultfullstring,0,totalareasize);
         cur = &base_dwlist;
 
