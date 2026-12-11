@@ -1,3 +1,84 @@
+2026-12-11:  David Anderson
+    commit c8fee2389ddb538ab67ce7b810471dab30b703a0
+
+    All files named here are in src/lib/libdwarf/
+
+    Corrected an indentation and moved one line down
+    so a malloc and its check for a NULL return
+    are together in the source.
+            modified:   dwarf_debuglink.c
+
+    A check on augmentation string size now has
+    a more detailed error message.
+    And a calloc() not previously directly checked
+    for a NULL return is now checked immediately.
+            modified:   dwarf_debugnames.c
+
+    An error message on encountering a zero as
+    abbrev code (reading a DIE) has a more specific
+    text: a zero abbrev code on a DIE is invalid DWARF.
+            modified:   dwarf_die_deliv.c
+
+    Corrected an indentation
+    so a calloc and its check for a NULL return
+    are formatted per project codingstyle.
+            modified:   dwarf_fill_in_attr_form.c
+
+    A line is moved down so a calloc() is immediately
+    followed by a check for a NULL return.
+            modified:   dwarf_frame.c
+
+    A check for a NULL return from _dwarf_get_alloc() is
+    now immediately after that call making it easier
+    to read.
+            modified:   dwarf_frame2.c
+
+    A line is moved up so a calloc() is immediately
+    followed by a check for a NULL return.
+            modified:   dwarf_loc.c
+
+    Corrected an indentation
+    so a calloc and its check for a NULL return
+    are together and formatted per project codingstyle.
+            modified:   dwarf_util.c
+
+2026-12-11:  arshsmith
+    commit 15f57d3f31e42bed770721957399222c07ac2a1e
+
+    bound the macro string copy in dwarf_get_macro_details (#395)
+
+    dwarf_get_macro_details() allocates a single block
+    holding the Dwarf_Macro_Details array followed by the
+    macro string area and copies each string to pdata +
+    string_offset + space_used. The size argument handed
+    to _dwarf_safe_strcpy() was space_needed - space_used,
+    which never subtracts string_offset, so the stated
+    capacity was too large by count*sizeof(Dwarf_Macro_Details)
+    and the bounded copy could not stop a write past the
+    end of the block.  Pass the real remaining string-area
+    size, and test pdata for NULL before doing pointer
+    arithmetic on it.
+
+2026-12-06:  David Anderson
+    commit c0830794a30117a0a81362e16d66639951986184
+
+    Now with Changes 2.3.4 to 2.3.5
+            modified:   doc/libdwarf.dox
+
+2026-12-07:  Mounika2456
+    commit 0c456df871ec7ba9f0ccd3d191fc4d9cf3f3b917
+
+    stop at the leb terminator byte in dwarf_decode_leb128 (#394)
+
+    This has been a bug since the leb code was written.
+    The leb code in the DWARF standard does- not- have this bug.
+
+2026-12-06:  David Anderson
+    commit 598f065fc028fec58006fbc4a35bdc0bc9d5766c
+
+    Up to date now.
+            modified:   ChangeLog
+
 2026-12-06:  David Anderson
     commit 6b0e5493a2adc0ab7d3b1caa6da2e5155f83056f
 
