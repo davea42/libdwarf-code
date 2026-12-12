@@ -61,8 +61,9 @@ struct Dwarf_Global_Context_s {
     /*  For this context, size of a length (offset). 4 or 8 */
     unsigned char pu_length_size;
 
-    /* Size of the data section for the CU */
-    unsigned char pu_length;
+    /*  Size of this CU's contribution to the section,
+        not counting the length field itself. */
+    Dwarf_Unsigned pu_length;
 
     /*  For this CU, size of the extension. 0 except
         for dwarf2 extension (IRIX) 64bit, in which case is 4. */
