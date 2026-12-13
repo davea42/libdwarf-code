@@ -764,7 +764,7 @@ _dwarf_internal_get_pubnames_like(Dwarf_Debug dbg,
             (unsigned)context_DLA_code;
         pubnames_context->pu_length_size =
             (unsigned char)local_length_size;
-        pubnames_context->pu_length = (unsigned char)length;
+        pubnames_context->pu_length = length;
         pubnames_context->pu_extension_size =
             (unsigned char)local_extension_size;
         pubnames_context->pu_dbg = dbg;
