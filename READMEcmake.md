@@ -1,6 +1,6 @@
 # Cmake on Unix/linux/MacOS/FreeBSD/OpenBSD
 Created 26 April 2019
-Updated 20 September 2026
+Updated 13 December 2026
 
 Consider switching entirely to meson for your build.
 
@@ -14,6 +14,10 @@ a warning from cmake).
 If C++ is not available dwarfgen will not build.
 To install static libdwarf add -DINSTALL_STATIC_LIBRARIES=YES
 to the cmake options.
+
+When cmake links dwarfdump it always uses
+libdwarf.a (statically linked in), not libdwarf.so.
+Both libdwarf.a and libdwarf.so are created during the build. 
 
 
 ## NOTE on build failing as strdup() missing
