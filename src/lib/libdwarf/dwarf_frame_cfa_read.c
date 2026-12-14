@@ -662,6 +662,12 @@ _dwarf_exec_frame_instr(Dwarf_Bool make_instr,
             if (cie != NULL && cie->ci_initial_table != NULL) {
                 Dwarf_Regtable_Entry3 * rt = 0;
 
+                /*  The cie initial table was sized by
+                    de_frame_reg_rules_entry_count when the
+                    cie was created and cached, which can be
+                    smaller than the current reg_count. */
+                ERROR_IF_REG_NUM_TOO_HIGH(reg_no,
+                    cie->ci_initial_table->fr_reg_count);
                 rt = cie->ci_initial_table->
                     fr_regtable->rt3_rules;
                 localregtab[reg_no] = rt[reg_no];
@@ -1072,6 +1078,12 @@ _dwarf_exec_frame_instr(Dwarf_Bool make_instr,
             if (cie != NULL && cie->ci_initial_table != NULL) {
                 Dwarf_Regtable_Entry3 * rt = 0;
 
+                /*  The cie initial table was sized by
+                    de_frame_reg_rules_entry_count when the
+                    cie was created and cached, which can be
+                    smaller than the current reg_count. */
+                ERROR_IF_REG_NUM_TOO_HIGH(reg_no,
+                    cie->ci_initial_table->fr_reg_count);
                 rt = cie->ci_initial_table->
                     fr_regtable->rt3_rules;
                 localregtab[reg_no] = rt[reg_no];
