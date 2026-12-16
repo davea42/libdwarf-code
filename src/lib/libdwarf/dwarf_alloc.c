@@ -1028,8 +1028,13 @@ dwarf_dealloc(Dwarf_Debug dbg,
             (unsigned long)space,
             __LINE__,__FILE__);
         fflush(stdout);
-        return;
 #endif /* DEBUG_ALLOC*/
+        /*  This is static data. There is no reserve_data_s
+            in front of it and nothing to free. Set
+            er_errval to signal that the space was
+            dealloc'd, as the DE_STATIC case below does. */
+        _dwarf_failsafe_error.er_errval = DW_DLE_FAILSAFE_ERRVAL;
+        return;
     }
     if (dbg && alloc_type == DW_DLA_ERROR) {
         dbg = dbg->de_errors_dbg;
