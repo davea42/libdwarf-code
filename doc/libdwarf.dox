@@ -1239,7 +1239,8 @@
     <b>Changes 2.3.4 to 2.3.5</b>
 
     No API change. Fixing very old bugs,
-    including bugs reading leb numbers.
+    including bugs reading leb numbers and
+    bugs reporting pubnames lengths.
 
     <b>Changes 2.3.3 to 2.3.4</b>
 
