@@ -367,6 +367,28 @@ test5(void)
     expstr = "longlead (00000020) -end";
     check_string("from pct-s",(char *)expstr,d,__LINE__);
     dwarfstring_destructor(&g);
+
+    dwarfstring_constructor(&g);
+    check_value("expected TRUE  ",TRUE,
+        dwarfstring_append_printf_i(&g,"[%-5d]",42),__LINE__);
+    check_string("from pct-minus-5d",(char *)"[42   ]",
+        dwarfstring_string(&g),__LINE__);
+    dwarfstring_reset(&g);
+    check_value("expected TRUE  ",TRUE,
+        dwarfstring_append_printf_i(&g,"[%-5d]",-42),__LINE__);
+    check_string("from pct-minus-5d neg",(char *)"[-42  ]",
+        dwarfstring_string(&g),__LINE__);
+    dwarfstring_reset(&g);
+    check_value("expected TRUE  ",TRUE,
+        dwarfstring_append_printf_i(&g,"[%-05d]",42),__LINE__);
+    check_string("from pct-minus-05d",(char *)"[42   ]",
+        dwarfstring_string(&g),__LINE__);
+    dwarfstring_reset(&g);
+    check_value("expected TRUE  ",TRUE,
+        dwarfstring_append_printf_i(&g,"[%05d]",-42),__LINE__);
+    check_string("from pct-05d neg",(char *)"[-0042]",
+        dwarfstring_string(&g),__LINE__);
+    dwarfstring_destructor(&g);
     return 0;
 }
 static int

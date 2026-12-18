@@ -266,7 +266,7 @@ _dwarfstring_append_zeros(dwarfstring *data, size_t l)
         }
     }
     /* ASSERT: l > 0 */
-    dwarfstring_append_length(data,zeros,l);
+    res = dwarfstring_append_length(data,zeros,l);
     return res;
 }
 
@@ -613,29 +613,47 @@ dwarfstring_append_printf_i(dwarfstring *data,
         }
         if (fixedlen > 0) {
             if (fixedlen <= digcharlen) {
-                dwarfstring_append_length(data,digptr,digcharlen);
+                res = dwarfstring_append_length(data,digptr,digcharlen);
             } else {
                 size_t prefixcount = fixedlen - digcharlen;
-                if (!leadingzero) {
-                    _dwarfstring_append_spaces(data,prefixcount);
-                    dwarfstring_append_length(data,digptr,digcharlen);
+                if (minuscount) {
+                    res = dwarfstring_append_length(data,digptr,digcharlen);
+                    if (res == TRUE) {
+                        res = _dwarfstring_append_spaces(data,prefixcount);
+                    }
+                } else if (!leadingzero) {
+                    res = _dwarfstring_append_spaces(data,prefixcount);
+                    if (res == TRUE) {
+                        res = dwarfstring_append_length(data,digptr,
+                            digcharlen);
+                    }
                 } else {
                     if (*digptr == '-') {
-                        dwarfstring_append_length(data,"-",1);
-                        _dwarfstring_append_zeros(data,prefixcount);
+                        res = dwarfstring_append_length(data,"-",1);
+                        if (res == TRUE) {
+                            res = _dwarfstring_append_zeros(data,prefixcount);
+                        }
                         digptr++;
-                        dwarfstring_append_length(data,digptr,
-                            digcharlen-1);
+                        if (res == TRUE) {
+                            res = dwarfstring_append_length(data,digptr,
+                                digcharlen-1);
+                        }
                     } else if (*digptr == '+') {
-                        dwarfstring_append_length(data,"+",1);
-                        _dwarfstring_append_zeros(data,prefixcount);
+                        res = dwarfstring_append_length(data,"+",1);
+                        if (res == TRUE) {
+                            res = _dwarfstring_append_zeros(data,prefixcount);
+                        }
                         digptr++;
-                        dwarfstring_append_length(data,digptr,
-                            digcharlen-1);
+                        if (res == TRUE) {
+                            res = dwarfstring_append_length(data,digptr,
+                                digcharlen-1);
+                        }
                     } else {
-                        _dwarfstring_append_zeros(data,prefixcount);
-                        dwarfstring_append_length(data,digptr,
-                            digcharlen);
+                        res = _dwarfstring_append_zeros(data,prefixcount);
+                        if (res == TRUE) {
+                            res = dwarfstring_append_length(data,digptr,
+                                digcharlen);
+                        }
                     }
                 }
             }
@@ -643,7 +661,7 @@ dwarfstring_append_printf_i(dwarfstring *data,
             res = dwarfstring_append_length(data,digptr,digcharlen);
         }
     }
-    if (format[next]) {
+    if (res == TRUE && format[next]) {
         size_t trailinglen = strlen(format+next);
         res = dwarfstring_append_length(data,format+next,trailinglen);
     }
