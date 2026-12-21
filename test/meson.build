@@ -59,6 +59,11 @@ tests = [
    'test_dwarf_leb.c',
    '../src/lib/libdwarf/dwarf_leb.c'
   ],
+ [
+   'test_harmless.c',
+   '../src/lib/libdwarf/dwarf_harmless.c',
+   '../src/lib/libdwarf/dwarf_safe_strcpy.c'
+  ],
   [
    'test_dwarf_tied.c',
    '../src/lib/libdwarf/dwarf_tied.c',

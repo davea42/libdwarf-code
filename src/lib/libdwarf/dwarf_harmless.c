@@ -178,6 +178,10 @@ dwarf_insert_harmless_error(Dwarf_Debug dbg,
     If the reallocation fails the list size is left unchanged.
     Do not make this a long list!
 
+    Unless harmless errors are turned on
+    at some point this function has no useful effect
+    as the harmless errors are not noticed.
+
     Remember the maxcount we record is 1 > the user count,
     so we adjust it so it looks like the user count.
 */
@@ -193,28 +197,35 @@ dwarf_set_harmless_error_list_size(Dwarf_Debug dbg,
     }
     dhp = &dbg->de_harmless_errors;
     prevcount = dhp->dh_maxcount;
-    if (maxcount != 0) {
-        ++maxcount;
-        if (maxcount != dhp->dh_maxcount) {
-            /*  Assign transfers 'ownership' of the malloc areas
-                to oldarray. */
-            struct Dwarf_Harmless_s oldarray = *dhp;
-            /*  Do not double increment the max, the init() func
-                increments it too. */
-            _dwarf_harmless_init(dhp,maxcount-1);
-            if (oldarray.dh_next_to_use != oldarray.dh_first) {
-                unsigned i = 0;
-                for (i = oldarray.dh_first;
-                    i != oldarray.dh_next_to_use;
-                    i = (i+1)%oldarray.dh_maxcount) {
-                    dwarf_insert_harmless_error(dbg,
-                        oldarray.dh_errors[i]);
+    if (maxcount > 1000) {
+        /*  Not supposed to be a big list.
+            Accepting UINT_MAX leads to errors,
+            see github PR #401 */
+    } else { 
+        if (maxcount != 0) {
+            ++maxcount;
+            if (maxcount != dhp->dh_maxcount) {
+                /*  Assign transfers 'ownership' of the malloc areas
+                    to oldarray. */
+                struct Dwarf_Harmless_s oldarray = *dhp;
+                /*  Do not double increment the max, the init()
+                    func increments it too. */
+                _dwarf_harmless_init(dhp,maxcount-1);
+                if (oldarray.dh_next_to_use != oldarray.dh_first) {
+                    unsigned i = 0;
+                    for (i = oldarray.dh_first;
+                        i != oldarray.dh_next_to_use;
+                        i = (i+1)%oldarray.dh_maxcount) {
+                        dwarf_insert_harmless_error(dbg,
+                            oldarray.dh_errors[i]);
+                    }
+                    if (oldarray.dh_errs_count > 
+                        dhp->dh_errs_count) {
+                        dhp->dh_errs_count = oldarray.dh_errs_count;
+                    }
                 }
-                if (oldarray.dh_errs_count > dhp->dh_errs_count) {
-                    dhp->dh_errs_count = oldarray.dh_errs_count;
-                }
+                _dwarf_harmless_cleanout(&oldarray);
             }
-            _dwarf_harmless_cleanout(&oldarray);
         }
     }
     return prevcount-1;

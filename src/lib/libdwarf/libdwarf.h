@@ -8979,6 +8979,9 @@ DW_API unsigned int dwarf_basic_crc32(const unsigned char * dw_buf,
     DW_HARMLESS_ERROR_CIRCULAR_LIST_DEFAULT_SIZE
     at any time for a Dwarf_Debug dbg.
 
+    As of version 2.2.1  harmless errors are OFF
+    be default.
+
     Harmless error data is dealloc'd by dwarf_finish().
 */
 /*! @brief Default size of the libdwarf-internal circular list */
@@ -8999,8 +9002,12 @@ DW_API unsigned int dwarf_basic_crc32(const unsigned char * dw_buf,
     to strings always terminates with a NULL pointer.
     Do not free the strings.  Every string is null-terminated.
 
+    The intent is that N and M be at most dozens or hundreds,
+    not millions. Leave the default unless you find
+    reason to change the size.
+
     Each call empties the error list (discarding all current entries).
-    and fills in your array
+    and fills in your array.
 
     @param dw_dbg
     The applicable Dwarf_Debug.
@@ -9038,6 +9045,17 @@ DW_API int dwarf_get_harmless_error_list(Dwarf_Debug dw_dbg,
     size. If zero passed in the size is unchanged
     and it simply returns the current size.
 
+    A large dw_maxcount is not a good idea as it is
+    wasteful of malloc space. Any attempt to pass in
+    a value greater than 1000 is ignored and the
+    existing size is returned.
+    There is little reason to
+    make dw_maxcount larger than the default 
+    DW_HARMLESS_ERROR_CIRCULAR_LIST_DEFAULT_SIZE.
+    Before version 2.3.5 UINT_MAX was accepted but
+    would result in errors at run-time (valgrind or
+    a -fsanitize build would show errors).
+
     @param dw_dbg
     The applicable Dwarf_Debug.
     @param dw_maxcount
@@ -9045,11 +9063,11 @@ DW_API int dwarf_get_harmless_error_list(Dwarf_Debug dw_dbg,
     than zero.
     @return
     returns the current size of the internal circular
-    buffer if dw_maxcount is zero.
-    If dw_maxcount is greater than zero the internal
-    array is adjusted to hold that many and the
-    previous number of harmless errors possible in
-    the circular buffer is returned.
+    buffer if dw_maxcount is zero or if dw_maxcount
+    is greater than 1000.
+    Otherwise the internal array is adjusted to hold
+    that many and the previous number of harmless errors
+    possible in the circular buffer is returned.
     */
 DW_API unsigned int dwarf_set_harmless_error_list_size(
     Dwarf_Debug  dw_dbg,

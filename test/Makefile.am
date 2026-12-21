@@ -1,4 +1,4 @@
-# Copyright 2021 David Anderson
+# Copyright 2021-2026 David Anderson
 # This Makefile.am is hereby placed in the public domain
 ### Any error in thie file will lead to:
 ### error: Something went wrong bootstrapping makefile fragments
@@ -66,6 +66,7 @@ TESTS = test_canonical  \
   test_errmsglist \
   test_extra_flag_strings \
   test_getnametest \
+  test_harmless \
   test_helpertree \
   test_ignoresec \
   test_int64_test \
@@ -88,6 +89,7 @@ check_PROGRAMS = test_canonical \
   test_errmsglist \
   test_extra_flag_strings \
   test_getnametest \
+  test_harmless \
   test_helpertree \
   test_ignoresec \
   test_int64_test \
@@ -122,6 +124,14 @@ test_dwarflebtest_CPPFLAGS = -DTESTING \
 -I$(top_srcdir)/src/bin/dwarfdump \
 -I$(top_srcdir)/src/lib/libdwarf
 
+test_harmless_SOURCES = test_harmless.c \
+  $(top_srcdir)/src/lib/libdwarf/dwarf_harmless.c \
+  $(top_srcdir)/src/lib/libdwarf/dwarf_safe_strcpy.c
+test_harmless_CFLAGS = $(DWARF_CFLAGS_WARN)
+test_harmless_CPPFLAGS = -DTESTING \
+-DLIBDWARF_BUILD \
+-I$(top_srcdir) -I$(top_builddir) \
+-I$(top_srcdir)/src/lib/libdwarf
 
 test_int64_test_SOURCES = test_int64_test.c
 test_int64_test_CFLAGS = $(DWARF_CFLAGS_WARN)
@@ -331,6 +341,7 @@ test_dwarf_tied.c \
 test_dwdiff.py \
 test_getname.c \
 test_getopt.c \
+test_harmless.c \
 test_helpertree.c \
 test_ignoresec.c \
 jitreader.base \

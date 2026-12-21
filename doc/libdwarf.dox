@@ -1242,6 +1242,15 @@
     including bugs reading leb numbers and
     bugs reporting pubnames lengths.
 
+    dwarf_set_harmless_error_list_size() now accepts
+    a new list size 1000 at most. Previously
+    UINT_MAX was allowed and caused real errors
+    in libdwarf (github PR #401).
+    there is no reason to allow the harmless-error circular
+    buffer to report a large number of errors.
+    Recording harmless errors is OFF by default
+    since libdwarf v2.2.1 .
+
     <b>Changes 2.3.3 to 2.3.4</b>
 
     No API change.  Fixed many bugs found by contributors
