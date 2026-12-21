@@ -98,6 +98,14 @@ target_include_directories(dwarf_tests INTERFACE
   target_link_libraries(selfleb PRIVATE dwarf_tests)
   add_test(NAME selfleb COMMAND selfleb)
 
+  add_executable(selfharmless
+    "${PROJECT_SOURCE_DIR}/test/test_harmless.c"
+    "${PROJECT_SOURCE_DIR}/src/lib/libdwarf/dwarf_harmless.c"
+    "${PROJECT_SOURCE_DIR}/src/lib/libdwarf/dwarf_harmless.h"
+    "${PROJECT_SOURCE_DIR}/src/lib/libdwarf/dwarf_safe_strcpy.c")
+  target_link_libraries(selfharmless PRIVATE dwarf_tests)
+  add_test(NAME selfharmless COMMAND selfharmless)
+
   add_executable(selftied
     "${PROJECT_SOURCE_DIR}/test/test_dwarf_tied.c"
     "${PROJECT_SOURCE_DIR}/src/lib/libdwarf/dwarf_tied.c"

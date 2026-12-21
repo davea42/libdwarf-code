@@ -66,6 +66,7 @@ TESTS = test_canonical  \
   test_errmsglist \
   test_extra_flag_strings \
   test_getnametest \
+  test_harmless \
   test_helpertree \
   test_ignoresec \
   test_int64_test \
@@ -88,6 +89,7 @@ check_PROGRAMS = test_canonical \
   test_errmsglist \
   test_extra_flag_strings \
   test_getnametest \
+  test_harmless \
   test_helpertree \
   test_ignoresec \
   test_int64_test \
@@ -120,6 +122,15 @@ test_dwarflebtest_CPPFLAGS = -DTESTING \
 -DLIBDWARF_BUILD \
 -I$(top_srcdir) -I$(top_builddir) \
 -I$(top_srcdir)/src/bin/dwarfdump \
+-I$(top_srcdir)/src/lib/libdwarf
+
+test_harmless_SOURCES = test_harmless.c \
+    $(top_srcdir)/src/lib/libdwarf/dwarf_harmless.c \
+    $(top_srcdir)/src/lib/libdwarf/dwarf_safe_strcpy.c
+test_harmless_CFLAGS = $(DWARF_CFLAGS_WARN)
+test_harmless_CPPFLAGS = -DTESTING \
+-DLIBDWARF_BUILD \
+-I$(top_srcdir) -I$(top_builddir) \
 -I$(top_srcdir)/src/lib/libdwarf
 
 
@@ -331,6 +342,7 @@ test_dwarf_tied.c \
 test_dwdiff.py \
 test_getname.c \
 test_getopt.c \
+test_harmless.c \
 test_helpertree.c \
 test_ignoresec.c \
 jitreader.base \

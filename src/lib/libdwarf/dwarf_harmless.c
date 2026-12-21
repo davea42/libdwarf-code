@@ -53,6 +53,7 @@
 
 #include <config.h>
 
+#include <limits.h>  /* UINT_MAX */
 #include <stddef.h>  /* size_t */
 #include <stdio.h>   /* for debugging this code */
 #include <stdlib.h>  /* free() malloc() */
@@ -227,6 +228,13 @@ _dwarf_harmless_init(struct Dwarf_Harmless_s *dhp,unsigned size)
 {
     unsigned i = 0;
     memset(dhp,0,sizeof(*dhp));
+    if (size == UINT_MAX) {
+        /*  size +1 wraps to zero, and calloc() may hand back
+            a non-null pointer for a zero element count, which
+            would leave dh_errors non-null with dh_maxcount
+            zero.  Leave the list off, as on an alloc failure. */
+        return;
+    }
     dhp->dh_maxcount = size +1;
     dhp->dh_errors = (char **)calloc(dhp->dh_maxcount,
         sizeof(char *));
