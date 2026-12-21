@@ -749,13 +749,21 @@ dwarf_gdbindex_cuvector_inner_attributes(Dwarf_Gdbindex gdbindexptr,
     /*  Compare offsets, not pointers, so nothing wraps
         on a 32-bit host. */
     remaining = (Dwarf_Unsigned)(endptr - base);
+    if (!fieldlen || cuvector_offset > remaining) {
+        Dwarf_Debug dbg = gdbindexptr->gi_dbg;
+        emit_one_value_msg(dbg, DW_DLE_GDB_INDEX_INDEX_ERROR,
+            "DW_DLE_GDB_INDEX_INDEX_ERROR:"
+            " invalid fieldlen or cuvector_offset for"
+            " cuvector_inner_attribute %u",
+            innerindex, error);
+        return DW_DLV_ERROR;
+    }
     fieldsleft = (remaining - cuvector_offset)/fieldlen;
     /*  The number of fields left includes the leading
         count field. So if fieldsleft is less than 2
         or innerindex is too large
         something is badly wrong. */
-    if (!fieldlen || cuvector_offset > remaining ||
-        fieldsleft < 2 || innerindex > (fieldsleft - 2)) {
+    if (fieldsleft < 2 || innerindex > (fieldsleft - 2)) {
         Dwarf_Debug dbg = gdbindexptr->gi_dbg;
         emit_one_value_msg(dbg, DW_DLE_GDB_INDEX_INDEX_ERROR,
             "DW_DLE_GDB_INDEX_INDEX_ERROR:"
