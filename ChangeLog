@@ -1,3 +1,20 @@
+2026-12-26:  Yuanhongde Wang
+    commit 2d897f9fc0560d84b1511ff31862a8e22677a4e8
+
+    Fix NULL derefs in dwarf_next_cu_header_e and
+    div-by-zero order in dwarf_debug_addr_table (#402)
+    merged this after  #403 (my mistake) so had to resolve
+    some test/ conficts.
+    Now up to date with #402 fix and #403.
+
+    Co-authored-by: David Anderson <dandelot@linuxmail.org>
+
+2026-12-25:  David Anderson
+    commit c55e018b2bedab895fc8d103097c39c8cb4753cf
+
+    Up to date with pr #403 fix.
+            modified:   ChangeLog
+
 2026-12-25:  David Anderson
     commit 81cffd48d0c214078fb8e8f252a9e808a40b568e
     Merge: a7c7cbef 2e0fa8b6
