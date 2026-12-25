@@ -116,6 +116,24 @@ foreach test_src : tests
   )
 endforeach
 
+libtests = [
+  'test_debug_sup.c'
+]
+libtest_args = [ dev_cflags, libdwarf_args, '-DTESTING' ]
+if (lib_type == 'static')
+  libtest_args += ['-DLIBDWARF_STATIC']
+endif
+foreach ltest_src : libtests
+  ltest_name = ltest_src.split('.')[0]
+  ltexec = executable(ltest_name, ltest_src,
+    c_args : libtest_args,
+    link_args : dwarf_link_args,
+    dependencies : libdwarf,
+    include_directories : [ config_dir, incdir ],
+    install : false)
+  test(ltest_name, ltexec)
+endforeach
+
 argstests = [
   [
    'test_errmsglist.c',

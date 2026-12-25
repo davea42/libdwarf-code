@@ -1,3 +1,95 @@
+2026-12-25:  David Anderson
+    commit 81cffd48d0c214078fb8e8f252a9e808a40b568e
+    Merge: a7c7cbef 2e0fa8b6
+
+    Merge branch 'zianyan233-fix/debug-sup-null-check'
+    Applying github PR #403 locally.
+
+2026-12-25:  zianyan233
+    commit 2e0fa8b696800dea6ae88c0272ef2e53e8fa7843
+
+    Fix wrong NULL check for is_supplementary_out in
+    dwarf_get_debug_sup()
+
+2026-12-21:  David Anderson
+    commit a7c7cbef7ef5a0594ca487c278e6c7b25d5206a2
+
+    Changes to fix problems noted in PR #401
+            modified:   src/lib/libdwarf/dwarf_harmless.c
+
+    Document a sensible restriction on the size of
+    allowed harmless messages array.
+            modified:   doc/libdwarf.dox
+
+    Added doxygen wording for harmless errors.
+            modified:   src/lib/libdwarf/libdwarf.h
+
+    test_harmless tests run in all three
+    build systems supported.
+            modified:   test/CMakeLists.txt
+            modified:   test/Makefile.am
+            modified:   test/meson.build
+
+2026-12-21:  David Anderson
+    commit f74df74ab98139d17d68bfd9c57ea6e801e74a3e
+
+    New test based on work in PR #401.
+            new file:   test/test_harmless.c
+
+2026-12-22:  Zikang FANG
+    commit f761269ad3a0a0f826dbaf7117a1b92a6d2ded93
+
+    Fix division by zero and underflow check order in dwarf_gdbindex (#400)
+
+    Signed-off-by: Zikang FANG <67181190+Moliptly@users.noreply.github.com>
+
+2026-12-18:  vefose
+    commit 721c02c8dbae69c1cf79a1cec48591582ecff3e7
+
+    Honor left-justification flag in dwarfstring_append_printf_i (#398)
+
+2026-12-19:  Mounika2456
+    commit 475475d200a7536030eec1b80c6bcff754f9b82e
+
+    return early in dwarf_dealloc for the static failsafe error (#399)
+
+2026-12-17:  David Anderson
+    commit ec4d2c815fa10b148c860b84df5892ad045a670e
+
+    Added a mention of bug fixes in 2.3.5 (in Changes).
+            modified:   doc/libdwarf.dox
+
+2026-12-17:  Mounika2456
+    commit e5ce77e8997c67c63e6800602c2196fdbfc16b82
+
+    bound DW_CFA_restore reads by the cie initial rule table size (#397)
+
+2026-12-13:  David Anderson
+    commit 559ff98df5df0aa645ab0d61bb368ffe0e05bbde
+
+            modified:   READMEcmake.md
+    Added a note that the dwarfdump build always
+    links against libdwarf.a when using cmake.
+    And both libdwarf.a and libdwarf.so are
+    always built when using cmake.
+
+2026-12-13:  Mounika2456
+    commit 904c54fb2b7bbc40ef67ce3c807556ea5fe7ff64
+
+    widen pu_length to stop truncating the pubnames CU length (#396)
+
+    pu_length holds a whole CU contribution length but was declared
+    unsigned char, so _dwarf_internal_get_pubnames_like() kept only
+    length mod 256. dwarf_get_globals_header() returned that truncated
+    value, and the padding-skip at the end of each set computed a short
+    finaloffset.
+
+2026-12-11:  David Anderson
+    commit 7491102fe8ed211ed61b76021ce1475bc58e84af
+
+    Up to date now
+            modified:   ChangeLog
+
 2026-12-11:  David Anderson
     commit c8fee2389ddb538ab67ce7b810471dab30b703a0
 
