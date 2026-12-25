@@ -620,7 +620,7 @@ dwarf_get_fde_for_die(Dwarf_Debug dbg,
             0, &new_cie, error);
         if (res2 != DW_DLV_OK) {
             dwarf_dealloc(dbg, new_fde, DW_DLA_FDE);
-            return res;
+            return res2;
         }
         new_fde->fd_cie = new_cie;
         new_fde->fd_fde_owns_cie = TRUE;

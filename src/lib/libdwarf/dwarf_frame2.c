@@ -1110,6 +1110,16 @@ _dwarf_create_cie_from_after_start(Dwarf_Debug dbg,
         _dwarf_error(dbg, error, DW_DLE_DF_FRAME_DECODING_ERROR);
         return DW_DLV_ERROR;
     }
+    if (new_cie->ci_cie_instr_start > new_cie->ci_cie_end) {
+        /*  The CIE header fields (augmentation data, for
+            example) ran past the end of this CIE, so the
+            initial instructions length would wrap. */
+        dwarf_dealloc(dbg,new_cie,DW_DLA_CIE);
+        _dwarf_error_string(dbg, error, DW_DLE_CIE_INSTR_PTR_ERROR,
+            "DW_DLE_CIE_INSTR_PTR_ERROR: the CIE header runs "
+            "past the end of the CIE. Corrupt DWARF.");
+        return DW_DLV_ERROR;
+    }
 
     /* The Following new in DWARF4 */
     new_cie->ci_address_size = address_size;
@@ -1410,6 +1420,17 @@ _dwarf_create_fde_from_after_start(Dwarf_Debug dbg,
         prefix->cf_local_extension_size;
     if ( new_fde->fd_fde_end > section_ptr_end) {
         _dwarf_error(dbg, error, DW_DLE_DF_FRAME_DECODING_ERROR);
+        dwarf_dealloc(dbg,new_fde,DW_DLA_FDE);
+        return DW_DLV_ERROR;
+    }
+    if (new_fde->fd_fde_instr_start > new_fde->fd_fde_end) {
+        /*  The FDE header fields ran past the end of this
+            FDE, so the instruction length would wrap.
+            Same check and error as in
+            _dwarf_get_fde_list_internal(), here so
+            dwarf_get_fde_for_die() gets it too. */
+        _dwarf_error(dbg,error,
+            DW_DLE_DEBUG_FRAME_POSSIBLE_ADDRESS_BOTCH);
         dwarf_dealloc(dbg,new_fde,DW_DLA_FDE);
         return DW_DLV_ERROR;
     }
