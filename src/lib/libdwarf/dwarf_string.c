@@ -613,16 +613,20 @@ dwarfstring_append_printf_i(dwarfstring *data,
         }
         if (fixedlen > 0) {
             if (fixedlen <= digcharlen) {
-                res = dwarfstring_append_length(data,digptr,digcharlen);
+                res = dwarfstring_append_length(data,digptr,
+                    digcharlen);
             } else {
                 size_t prefixcount = fixedlen - digcharlen;
                 if (minuscount) {
-                    res = dwarfstring_append_length(data,digptr,digcharlen);
+                    res = dwarfstring_append_length(data,digptr,
+                        digcharlen);
                     if (res == TRUE) {
-                        res = _dwarfstring_append_spaces(data,prefixcount);
+                        res = _dwarfstring_append_spaces(data,
+                            prefixcount);
                     }
                 } else if (!leadingzero) {
-                    res = _dwarfstring_append_spaces(data,prefixcount);
+                    res = _dwarfstring_append_spaces(data,
+                        prefixcount);
                     if (res == TRUE) {
                         res = dwarfstring_append_length(data,digptr,
                             digcharlen);
@@ -631,28 +635,31 @@ dwarfstring_append_printf_i(dwarfstring *data,
                     if (*digptr == '-') {
                         res = dwarfstring_append_length(data,"-",1);
                         if (res == TRUE) {
-                            res = _dwarfstring_append_zeros(data,prefixcount);
+                            res = _dwarfstring_append_zeros(data,
+                                prefixcount);
                         }
                         digptr++;
                         if (res == TRUE) {
-                            res = dwarfstring_append_length(data,digptr,
-                                digcharlen-1);
+                            res = dwarfstring_append_length(data,
+                                digptr, digcharlen-1);
                         }
                     } else if (*digptr == '+') {
                         res = dwarfstring_append_length(data,"+",1);
                         if (res == TRUE) {
-                            res = _dwarfstring_append_zeros(data,prefixcount);
+                            res = _dwarfstring_append_zeros(data,
+                                prefixcount);
                         }
                         digptr++;
                         if (res == TRUE) {
-                            res = dwarfstring_append_length(data,digptr,
-                                digcharlen-1);
+                            res = dwarfstring_append_length(data,
+                                digptr, digcharlen-1);
                         }
                     } else {
-                        res = _dwarfstring_append_zeros(data,prefixcount);
+                        res = _dwarfstring_append_zeros(data,
+                            prefixcount);
                         if (res == TRUE) {
-                            res = dwarfstring_append_length(data,digptr,
-                                digcharlen);
+                            res = dwarfstring_append_length(data,
+                                digptr, digcharlen);
                         }
                     }
                 }
