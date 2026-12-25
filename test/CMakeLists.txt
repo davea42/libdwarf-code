@@ -106,6 +106,16 @@ target_include_directories(dwarf_tests INTERFACE
   target_link_libraries(selfharmless PRIVATE dwarf_tests)
   add_test(NAME selfharmless COMMAND selfharmless)
 
+  add_executable(selfdebug_sup
+    "${PROJECT_SOURCE_DIR}/test/test_debug_sup.c")
+  dwarf_common_options(selfdebug_sup)
+  target_compile_definitions(selfdebug_sup PRIVATE TESTING)
+  target_include_directories(selfdebug_sup PRIVATE
+    $<BUILD_INTERFACE:${PROJECT_BINARY_DIR}>
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src/lib/libdwarf>)
+  target_link_libraries(selfdebug_sup PRIVATE dwarf-static)
+  add_test(NAME selfdebug_sup COMMAND selfdebug_sup)
+
   add_executable(selftied
     "${PROJECT_SOURCE_DIR}/test/test_dwarf_tied.c"
     "${PROJECT_SOURCE_DIR}/src/lib/libdwarf/dwarf_tied.c"
