@@ -156,6 +156,24 @@ foreach atest_src : argstests
   test(atest_name,atexec, args: ['-f',projectbase])
 endforeach
 
+libtests = [
+  'test_debugaddr_cuhdr.c'
+]
+libtest_args = [ dev_cflags, libdwarf_args, '-DTESTING' ]
+if (lib_type == 'static')
+  libtest_args += ['-DLIBDWARF_STATIC']
+endif
+foreach ltest_src : libtests
+  ltest_name = ltest_src.split('.')[0]
+  ltexec = executable(ltest_name, ltest_src,
+    c_args : libtest_args,
+    link_args : dwarf_link_args,
+    dependencies : libdwarf,
+    include_directories : [ config_dir, incdir ],
+    install : false)
+  test(ltest_name, ltexec, args: ['-f', projectbase])
+endforeach
+
 semantic_ver = meson.project_version()
 pyscripttests = [
   ['Elf'],
