@@ -153,7 +153,6 @@ dwarf_debug_addr_table(Dwarf_Debug dbg,
         }
         tab.da_table_section_offset = dw_section_offset;
         tab.da_data_entries = section_start;
-        tab.da_entry_count= section_size/tab.da_address_size;
         /*  One past end of this Debug Addr Table */
         tab.da_end_table = end_data;
         if (tab.da_address_size != 4 && tab.da_address_size != 8 &&
@@ -169,6 +168,7 @@ dwarf_debug_addr_table(Dwarf_Debug dbg,
             dwarfstring_destructor(&m);
             return DW_DLV_ERROR;
         }
+        tab.da_entry_count = section_size / tab.da_address_size;
         offset_one_past_end = section_size;
         tab.da_dbg = dbg;
     } else {

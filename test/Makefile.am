@@ -60,7 +60,8 @@ clean-local:
 	-rm -f test_setupsections.exe.manifest
 
 TESTS = test_canonical  \
-  test_dwarflebtest \
+  test_debugaddr_cuhdr \
+  test_dwarflebtest  \
   test_dwarfstring \
   test_dwgetopt \
   test_errmsglist \
@@ -83,6 +84,7 @@ TESTS = test_canonical  \
   test_tied
 
 check_PROGRAMS = test_canonical \
+  test_debugaddr_cuhdr \
   test_dwarflebtest  \
   test_dwarfstring \
   test_dwgetopt \
@@ -114,6 +116,15 @@ test_canonical_CPPFLAGS = \
 -I$(top_srcdir) -I$(top_builddir) \
 -I$(top_srcdir)/src/bin/dwarfdump \
 -I$(top_srcdir)/src/lib/libdwarf
+
+test_debugaddr_cuhdr_SOURCES = test_debugaddr_cuhdr.c
+test_debugaddr_cuhdr_CFLAGS = $(DWARF_CFLAGS_WARN)
+test_debugaddr_cuhdr_CPPFLAGS = -DTESTING \
+-I$(top_srcdir) -I$(top_builddir) \
+-I$(top_srcdir)/src/lib/libdwarf
+test_debugaddr_cuhdr_LDADD = \
+$(top_builddir)/src/lib/libdwarf/libdwarf.la \
+@DWARF_LIBS@
 
 test_dwarflebtest_SOURCES = test_dwarf_leb.c \
     $(top_srcdir)/src/lib/libdwarf/dwarf_leb.c
@@ -336,6 +347,7 @@ dummysourceignore \
 test_dwarfdumpLinux.sh  test_dwarfdumpMacos.sh \
 test_dwarfdumpPE.sh  test_dwarfdumpsetup.sh \
 test_dwarfdump.py \
+test_debugaddr_cuhdr.c \
 test_dwarf_leb.c \
 test_dwarf_tied.c \
 test_dwdiff.py \

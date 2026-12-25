@@ -1154,11 +1154,22 @@ dwarf_next_cu_header_e(Dwarf_Debug dbg,
         next_cu_offset,
         header_cu_type,
         error);
-    if (! dbg->de_debug_addr_version) {
-        /*  To enable printing raw GNU extension .debug_addr */
-        dbg->de_debug_addr_version = (Dwarf_Half)*version_stamp;
-        dbg->de_debug_addr_offset_size = (Dwarf_Half)*offset_size;
-        dbg->de_debug_addr_address_size = (Dwarf_Half)*address_size;
+    if (res == DW_DLV_OK && !dbg->de_debug_addr_version) {
+        Dwarf_Debug_InfoTypes dis = 0;
+        Dwarf_CU_Context cu_context = 0;
+
+        dis = is_info ? &dbg->de_info_reading :
+            &dbg->de_types_reading;
+        cu_context = dis->de_cu_context;
+        if (cu_context) {
+            /*  To enable printing raw GNU extension .debug_addr */
+            dbg->de_debug_addr_version =
+                cu_context->cc_version_stamp;
+            dbg->de_debug_addr_offset_size =
+                cu_context->cc_length_size;
+            dbg->de_debug_addr_address_size =
+                cu_context->cc_address_size;
+        }
     }
     return res;
 }
