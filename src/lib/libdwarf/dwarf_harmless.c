@@ -201,7 +201,7 @@ dwarf_set_harmless_error_list_size(Dwarf_Debug dbg,
         /*  Not supposed to be a big list.
             Accepting UINT_MAX leads to errors,
             see github PR #401 */
-    } else { 
+    } else {
         if (maxcount != 0) {
             ++maxcount;
             if (maxcount != dhp->dh_maxcount) {
@@ -219,7 +219,7 @@ dwarf_set_harmless_error_list_size(Dwarf_Debug dbg,
                         dwarf_insert_harmless_error(dbg,
                             oldarray.dh_errors[i]);
                     }
-                    if (oldarray.dh_errs_count > 
+                    if (oldarray.dh_errs_count >
                         dhp->dh_errs_count) {
                         dhp->dh_errs_count = oldarray.dh_errs_count;
                     }

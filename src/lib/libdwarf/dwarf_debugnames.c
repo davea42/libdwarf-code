@@ -585,7 +585,7 @@ read_a_name_table_header(Dwarf_Dnames_Head dn,
             DW_DLE_DEBUG_NAMES_HEADER_ERROR,
             "DW_DLE_DEBUG_NAMES_HEADER_ERROR: "
             "augmentation string size seems to "
-            " run off the end of the section inappropriately"); 
+            " run off the end of the section inappropriately");
         return DW_DLV_ERROR;
     }
     dn->dn_augmentation_string_size = augmentation_string_size;
