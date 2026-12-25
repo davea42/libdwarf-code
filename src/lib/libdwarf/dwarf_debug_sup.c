@@ -192,7 +192,7 @@ dwarf_get_debug_sup(Dwarf_Debug dbg,
     if (version_out) {
         *version_out = (Dwarf_Half)version;
     }
-    if (is_supp) {
+    if (is_supplementary_out) {
         *is_supplementary_out = is_supp;
     }
     if (filename_out) {
