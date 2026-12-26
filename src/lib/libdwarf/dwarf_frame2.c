@@ -1429,8 +1429,11 @@ _dwarf_create_fde_from_after_start(Dwarf_Debug dbg,
             Same check and error as in
             _dwarf_get_fde_list_internal(), here so
             dwarf_get_fde_for_die() gets it too. */
-        _dwarf_error(dbg,error,
-            DW_DLE_DEBUG_FRAME_POSSIBLE_ADDRESS_BOTCH);
+        _dwarf_error_string(dbg,error,
+            DW_DLE_DEBUG_FRAME_POSSIBLE_ADDRESS_BOTCH,
+            "DW_DLE_DEBUG_FRAME_POSSIBLE_ADDRESS_BOTCH: "
+            "fd_fde_instr_start > fd_fde_end so addition "
+            "wrapped.");
         dwarf_dealloc(dbg,new_fde,DW_DLA_FDE);
         return DW_DLV_ERROR;
     }
