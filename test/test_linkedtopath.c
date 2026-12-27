@@ -288,6 +288,27 @@ test2(void)
     checkjoin(DW_DLV_OK,res,"/",dwarfstring_string(&targ),
         __LINE__,__FILE__);
 
+    /*  An input longer than the local buffer the Windows
+        path in _dwarf_pathjoinl starts from, joined onto
+        an empty target. */
+    dwarfstring_reset(&targ);
+    dwarfstring_reset(&inp);
+    {
+        char longname[400];
+        size_t i = 0;
+
+        longname[0] = '/';
+        for (i = 1; i < (sizeof(longname) -1); ++i) {
+            longname[i] = 'a';
+        }
+        longname[sizeof(longname) -1] = 0;
+        dwarfstring_append(&inp,longname);
+        res = _dwarf_pathjoinl(&targ,&inp);
+        checkjoin(DW_DLV_OK,res,longname,
+            dwarfstring_string(&targ),
+            __LINE__,__FILE__);
+    }
+
     dwarfstring_destructor(&targ);
     dwarfstring_destructor(&inp);
 }

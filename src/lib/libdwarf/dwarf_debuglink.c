@@ -250,6 +250,7 @@ _dwarf_pathjoinl(dwarfstring *target,dwarfstring * input)
     inputs = dwarfstring_string(&winput);
     if (!targlenszt) {
         dwarfstring_append(target,inputs);
+        dwarfstring_destructor(&winput);
         return DW_DLV_OK;
     }
 #else /* !_Windows */
