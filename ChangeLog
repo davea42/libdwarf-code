@@ -1,3 +1,38 @@
+2026-12-28:  David Anderson
+    commit edbd738b8297b828d7535e9ae68a5e5e475d8f8b
+
+    Correcting typographical errors.
+            modified:   README.md
+            modified:   READMEcmake.md
+            modified:   READMEwin-msys2.md
+
+2026-12-28:  David Anderson
+    commit b7e0719e5e3c4ae45ebd643aa1c8c84fc35777b3
+
+    Error in test_debugaddr setup
+            modified:   test/Makefile.am
+    For configure, rely on env var for
+    test source directory, not
+    any argv flags.
+            modified:   test/test_debugaddr_cuhdr.c
+
+2026-12-29:  Mounika2456
+    commit edaecc90dffa01a9db9faa1e1c9f458bfa6a56aa
+
+    Free winput on the early return in _dwarf_pathjoinl (#406)
+
+    With a long file path  dwarfstring will alloc space
+    so we need to call dwarfstring_destructor(),
+    in all cases before returning  from _dwarf_pathjoinl.
+    This fixes the case where the destructor was not
+    called.
+
+2026-12-25:  David Anderson
+    commit d1b469e0a5ca54948a02067afa8afb98a4249614
+
+    Now with latest error message elaboration.
+            modified:   ChangeLog
+
 2026-12-25:  David Anderson
     commit e2130bd18c209b25674e39e4469bb8dfe254e2db
 
