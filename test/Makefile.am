@@ -126,6 +126,9 @@ test_debugaddr_cuhdr_CPPFLAGS = -DTESTING \
 -I$(top_srcdir) -I$(top_builddir) \
 -I$(top_srcdir)/src/lib/libdwarf
 test_debugaddr_cuhdr_LDADD = \
+$(top_builddir)/src/lib/libdwarf/libdwarf.la \
+@DWARF_LIBS@
+
 test_debug_sup_SOURCES = test_debug_sup.c
 test_debug_sup_CFLAGS = $(DWARF_CFLAGS_WARN)
 test_debug_sup_CPPFLAGS = -DTESTING \

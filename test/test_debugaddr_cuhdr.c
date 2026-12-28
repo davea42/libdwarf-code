@@ -186,12 +186,19 @@ main(int argc, char **argv)
     const char *basedir = ".";
     int i = 0;
 
-    for (i = 1; i + 1 < argc; ++i) {
-        if (strcmp(argv[i], "-f") == 0) {
-            basedir = argv[i + 1];
+    /* If 0, use env var (see test/Makefile.am) */
+    if (argc > 1) {
+        for (i = 1; i + 1 < argc; ++i) {
+            if (strcmp(argv[i], "-f") == 0) {
+                basedir = argv[i + 1];
+            }
         }
+    } else {
+        /* env var should be set with base path of code */
+        basedir = getenv("DWTOPSRCDIR");
     }
-    snprintf(pathbuf, sizeof(pathbuf), "%s/test/testuriLE64ELf.testme",
+    snprintf(pathbuf, sizeof(pathbuf),
+        "%s/test/testuriLE64ELf.testme",
         basedir);
     test_null_dbg();
     test_null_out_ptrs_and_noentry(pathbuf);
