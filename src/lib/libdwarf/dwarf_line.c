@@ -1491,6 +1491,77 @@ dwarf_srclines_files_indexes(Dwarf_Line_Context line_context,
     return DW_DLV_OK;
 }
 
+/*  Return the file entry for index (baseindex-based, as in
+    dwarf_srclines_files_indexes()), or NULL if there is no
+    such entry.  File entries are kept in a singly-linked
+    list, so walking it for every lookup makes the normal
+    consumer pattern (dwarf_linesrc() for every line row, or
+    dwarf_srclines_files_data_b() for every file index, as
+    dwarfdump does) quadratic in the number of file entries
+    in a crafted .debug_line header.  Build an array of the
+    list once and index it directly.  If the allocation
+    fails, fall back to walking the list. */
+static Dwarf_File_Entry
+_dwarf_file_entry_by_index(Dwarf_Line_Context context,
+    Dwarf_Signed baseindex, Dwarf_Signed index)
+{
+    Dwarf_Unsigned offset = 0;
+    Dwarf_File_Entry fe = 0;
+    Dwarf_Unsigned i = 0;
+
+    if (index < baseindex) {
+        return NULL;
+    }
+    offset = (Dwarf_Unsigned)(index - baseindex);
+    if (offset >= context->lc_file_entry_count) {
+        return NULL;
+    }
+    if (context->lc_file_entry_array_count !=
+        context->lc_file_entry_count) {
+        Dwarf_File_Entry *array = 0;
+        if (context->lc_file_entry_count <=
+            (Dwarf_Unsigned)(~(size_t)0) /
+            sizeof(Dwarf_File_Entry)) {
+            array = (Dwarf_File_Entry *)malloc(
+                (size_t)context->lc_file_entry_count *
+                sizeof(Dwarf_File_Entry));
+        }
+        if (array) {
+            fe = context->lc_file_entries;
+            for (i = 0; i < context->lc_file_entry_count; i++) {
+                if (!fe) {
+                    break;
+                }
+                array[i] = fe;
+                fe = fe->fi_next;
+            }
+            if (i == context->lc_file_entry_count) {
+                free(context->lc_file_entry_array);
+                context->lc_file_entry_array = array;
+                context->lc_file_entry_array_count =
+                    context->lc_file_entry_count;
+            } else {
+                /* List shorter than the count: corrupt.
+                    Do not cache a partial array. */
+                free(array);
+            }
+        }
+    }
+    if (context->lc_file_entry_array &&
+        context->lc_file_entry_array_count ==
+        context->lc_file_entry_count) {
+        return context->lc_file_entry_array[offset];
+    }
+    fe = context->lc_file_entries;
+    for (i = 0; i < offset; i++) {
+        if (!fe) {
+            return NULL;
+        }
+        fe = fe->fi_next;
+    }
+    return fe;
+}
+
 int
 dwarf_srclines_files_data_b(Dwarf_Line_Context line_context,
     Dwarf_Signed     index_in,
@@ -1502,7 +1573,6 @@ dwarf_srclines_files_data_b(Dwarf_Line_Context line_context,
     Dwarf_Error    * error)
 {
     Dwarf_File_Entry fi = 0;
-    Dwarf_Signed i  =0;
     Dwarf_Signed baseindex = 0;
     Dwarf_Signed file_count = 0;
     Dwarf_Signed endindex = 0;
@@ -1569,13 +1639,12 @@ dwarf_srclines_files_data_b(Dwarf_Line_Context line_context,
             DW_DLE_LINE_CONTEXT_INDEX_WRONG);
             return DW_DLV_ERROR;
     }
-    for ( i = baseindex;i < index; i++) {
-        fi = fi->fi_next;
-        if (!fi) {
-            _dwarf_error(line_context->lc_dbg, error,
-                DW_DLE_LINE_HEADER_CORRUPT);
-            return DW_DLV_ERROR;
-        }
+    fi = _dwarf_file_entry_by_index(line_context,
+        baseindex, index);
+    if (!fi) {
+        _dwarf_error(line_context->lc_dbg, error,
+            DW_DLE_LINE_HEADER_CORRUPT);
+        return DW_DLV_ERROR;
     }
 
     if (name) {
@@ -1848,7 +1917,6 @@ _dwarf_filename(Dwarf_Line_Context context,
     const char *callername,
     Dwarf_Error *error)
 {
-    Dwarf_Signed i = 0;
     Dwarf_File_Entry file_entry = 0;
     Dwarf_Debug dbg = context->lc_dbg;
     int res = 0;
@@ -1975,11 +2043,13 @@ _dwarf_filename(Dwarf_Line_Context context,
         }
     }
 
-    file_entry = context->lc_file_entries;
     /*  zero fileno allowed for DWARF5 table. For DWARF4,
         zero fileno handled above. */
-    for (i =  baseindex; i < fileno ; i++) {
-        file_entry = file_entry->fi_next;
+    file_entry = _dwarf_file_entry_by_index(context,
+        baseindex, fileno);
+    if (!file_entry) {
+        _dwarf_error(dbg, error, DW_DLE_LINE_HEADER_CORRUPT);
+        return DW_DLV_ERROR;
     }
 
     res = create_fullest_file_path(dbg,
@@ -2149,6 +2219,9 @@ delete_line_context_itself(Dwarf_Line_Context context)
         fe = fenext;
     }
     context->lc_file_entries = 0;
+    free(context->lc_file_entry_array);
+    context->lc_file_entry_array = 0;
+    context->lc_file_entry_array_count = 0;
     context->lc_file_entry_count = 0;
     context->lc_file_entry_baseindex = 0;
     context->lc_file_entry_endindex = 0;
@@ -2691,6 +2764,9 @@ _dwarf_line_context_destructor(void *m)
         }
         line_context->lc_file_entries     = 0;
         line_context->lc_last_entry       = 0;
+        free(line_context->lc_file_entry_array);
+        line_context->lc_file_entry_array = 0;
+        line_context->lc_file_entry_array_count = 0;
         line_context->lc_file_entry_count = 0;
         line_context->lc_file_entry_baseindex   = 0;
         line_context->lc_file_entry_endindex    = 0;
