@@ -25,7 +25,7 @@ Both libdwarf.a and libdwarf.so are created during the build.
 If certain gcc build options are used (for example
 -std=c99 ) gcc turns off some extensions. 
 Beginning in v2.2.0 the build systems define _GNU_SOURCE
-so that the GNU extionsions are still visible.
+so that the GNU extensions are still visible.
 In their CMakeLists.txt for example, one wants
 
     target_compile_definitions(dwarf PRIVATE _GNU_SOURCE)

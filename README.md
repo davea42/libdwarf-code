@@ -1,6 +1,6 @@
 # This is libdwarf README.md
 
-Updated 14 Novemner 2026
+Updated 28 December 2026
 
 ## Goal
 Libdwarf has been focused for years
@@ -49,7 +49,7 @@ using configure,cmake, and meson.
 If certain gcc build options are used (for example
 -std=c99 ) gcc turns off some extensions. 
 Beginning in v2.2.0 the build systems define _GNU_SOURCE
-so that the GNU extionsions are still visible.
+so that the GNU extensions are still visible.
 In CMakeLists.txt, for example, one wants (in appropriate
 CMakeLists.txt)
 

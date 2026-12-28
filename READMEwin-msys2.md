@@ -3,7 +3,7 @@
     Created 7 October 2023
     Updated 19 December 2023
 
-msys2 provides an environment much like posix/unix/linux
+msys2 provides an environment much like Posix/unix/linux
 with programs precompiled for use on windows
 installed in its own set of locations.
 
