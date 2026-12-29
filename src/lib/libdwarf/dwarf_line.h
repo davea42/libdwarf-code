@@ -223,6 +223,12 @@ struct Dwarf_Line_Context_s {
         and must match the CU-DIE DW_AT_name string. */
     Dwarf_File_Entry lc_file_entries;
     Dwarf_File_Entry lc_last_entry;
+    /*  Lazily built array of the lc_file_entries list, in list
+        order, so indexing by file number is O(1) instead of a
+        list walk per lookup.  Rebuilt if the entry count has
+        changed since it was built (DW_LNE_define_file). */
+    Dwarf_File_Entry *lc_file_entry_array;
+    Dwarf_Unsigned lc_file_entry_array_count;
     /*  Count of number of source files for this set of Dwarf_Line
         structures. */
     Dwarf_Unsigned lc_file_entry_count; /* all versions */
