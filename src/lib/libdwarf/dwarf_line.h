@@ -150,11 +150,14 @@ struct Dwarf_Line_Context_s {
 
     /*  Start and end of this CU line area. pf_line_ptr_start +
         pf_total_length + pf_length_field_length == pf_line_ptr_end.
-        Meaning lc_line_ptr_start is before the length info. */
+        Meaning lc_line_ptr_start is before the length info for
+        this cu.
+        But then after reading the header and read through
+        that, lc_line_ptr_start is updated so it points
+        to the beginning of the line table instructions.
+        See dwarf_line_table_reader_common.h */
     Dwarf_Small *lc_line_ptr_start;
     Dwarf_Small *lc_line_ptr_end;
-    /*  Start of the lines themselves. */
-    Dwarf_Small *lc_line_ptr_lines;
 
     /*  Used to check that decoding of the line prologue
         is done right. */
@@ -182,7 +185,6 @@ struct Dwarf_Line_Context_s {
     /*  Points to the portion of .debug_line section that
         contains a list of strings naming the included
         directories.  Do not free().
-        No free even DWARF5?
         An array of pointers to strings.  */
     /*  DWARF 2,3,4: does not name the current dir of the compilation.
         DWARF5: Initial entry is the dir of the compilation. */
