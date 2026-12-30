@@ -3,7 +3,7 @@
     @tableofcontents{HTML:3,LaTeX:3}
     @author David Anderson
     @copyright  This work is licensed under the Creative Commons Attribution 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
-    @date 2026-12-05 v2.3.5
+    @date 2026-12-29 v2.3.5
 
     @section draft Suggestions for improvement are welcome.
 
@@ -1238,9 +1238,12 @@
 
     <b>Changes 2.3.4 to 2.3.5</b>
 
-    No API change. Fixing very old bugs,
+    No API change. Fixing several very old bugs,
     including bugs reading leb numbers and
     bugs reporting pubnames lengths.
+    Corrected failures to properly check arguments
+    in some functions related to reading the
+    .debug_line section.
 
     dwarf_set_harmless_error_list_size() now accepts
     a new list size 1000 at most. Previously
