@@ -1,3 +1,50 @@
+2026-12-29:  David Anderson
+    commit 1295d3678c83fc93f2078fbb7db94fc8d95cbb6e
+
+    Numerous changed to make errors be more descriptive
+    of what and where any error is.
+    Corrected several functions that failed to check
+    their arguments fully, eliminating many possible libdwarf
+    crashes.
+            modified:   src/lib/libdwarf/dwarf_line.c
+
+2026-12-29:  David Anderson
+    commit ccba0bc52627a2a27edff27f2b467b71763f460d
+
+    Updated document date. Added a few words about Changes
+    in v2.3.5
+            modified:   doc/libdwarf.dox
+
+2026-12-30:  nxn3232-svg
+    commit 7ed9dd281a3233ff0f85f500a2ad5ec97e689c9a
+
+    Make line-table file-entry lookup O(1) (#405)
+
+    dwarf_linesrc() (via _dwarf_filename()) and
+    dwarf_srclines_files_data_b() walked the lc_file_entries list
+    from the head on every call, making the normal consumer
+    pattern (lookup per line row / per file index, as dwarfdump
+    does) quadratic in the number of file entries in a crafted
+    .debug_line header: a 240KB object with 40,000 minimal file
+    entries took 15.8s in a dwarf_linesrc() loop.
+
+    Build an array of the file entries lazily on first indexed
+    lookup and index it directly, rebuilding when the entry count
+    changes (DW_LNE_define_file) and falling back to the list
+    walk if allocation fails. A missing entry now returns
+    DW_DLE_LINE_HEADER_CORRUPT instead of dereferencing NULL.
+    Same inputs now take 0.025s with byte-identical dwarfdump -l
+    output; ctest 26/26 pass, ASan/UBSan clean.
+
+    Prepared with AI assistance, reviewed and tested as described
+    in the pull request.
+
+2026-12-28:  David Anderson
+    commit 48d4c002fb21986329c834f1a8b59cdb04f112ec
+
+    Now up to date with git log
+            modified:   ChangeLog
+
 2026-12-28:  David Anderson
     commit edbd738b8297b828d7535e9ae68a5e5e475d8f8b
 
