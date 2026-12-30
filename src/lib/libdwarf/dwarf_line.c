@@ -278,7 +278,11 @@ create_fullest_file_path(Dwarf_Debug dbg,
 
     file_name = (char *) fe->fi_file_name;
     if (!file_name) {
-        _dwarf_error(dbg, error, DW_DLE_NO_FILE_NAME);
+        _dwarf_error_string(dbg, error, DW_DLE_NO_FILE_NAME,
+            "DW_DLE_NO_FILE_NAME: "
+            " In a Dwarf_File_Entry the file name is null "
+            " (in trying to create a full file path) "
+            "so something is corrupted");
         return DW_DLV_ERROR;
     }
     if (_dwarf_file_name_is_full_path((Dwarf_Small *)file_name)) {
@@ -395,7 +399,9 @@ create_fullest_file_path(Dwarf_Debug dbg,
                 dwarfstring_destructor(&incdir);
                 dwarfstring_destructor(&compdir);
                 dwarfstring_destructor(&filename);
-                _dwarf_error(dbg, error, DW_DLE_ALLOC_FAIL);
+                _dwarf_error_string(dbg, error, DW_DLE_ALLOC_FAIL,
+                    "DW_DLE_ALLOC_FAIL: Unable to allocate a file"
+                    " name string.");
                 return DW_DLV_ERROR;
             }
             _dwarf_safe_strcpy(full_name,mlen,mname,mlen-1);
@@ -523,7 +529,10 @@ dwarf_srcfiles(Dwarf_Die die,
 
     if (dbg->de_debug_line.dss_index == 0) {
         dwarf_dealloc(dbg, stmt_list_attr, DW_DLA_ATTR);
-        _dwarf_error(dbg, error, DW_DLE_DEBUG_LINE_NULL);
+        _dwarf_error_string(dbg, error, DW_DLE_DEBUG_LINE_NULL,
+            "DW_DLE_DEBUG_LINE_NULL: "
+            " The section index in a debug_line section is zero "
+            "so something is corrupted");
         return DW_DLV_ERROR;
     }
 
@@ -577,7 +586,11 @@ dwarf_srcfiles(Dwarf_Die die,
     }
     if (line_offset >= dbg->de_debug_line.dss_size) {
         dwarf_dealloc(dbg, stmt_list_attr, DW_DLA_ATTR);
-        _dwarf_error(dbg, error, DW_DLE_LINE_OFFSET_BAD);
+        _dwarf_error_string(dbg, error, DW_DLE_LINE_OFFSET_BAD,
+            "DW_DLE_LINE_OFFSET_BAD: "
+            " In dwarf_srcfiles, a n offset from a reference "
+            "form into an empty line section indicates "
+            "corrupt DWARF");
         return DW_DLV_ERROR;
     }
     line_ptr = dbg->de_debug_line.dss_data + line_offset;
@@ -594,7 +607,11 @@ dwarf_srcfiles(Dwarf_Die die,
         if (line_ptr > dbg->de_debug_line.dss_data +
             dbg->de_debug_line.dss_size) {
             dwarf_dealloc(dbg, stmt_list_attr, DW_DLA_ATTR);
-            _dwarf_error(dbg, error, DW_DLE_FISSION_ADDITION_ERROR);
+            _dwarf_error_string(dbg, error, 
+                DW_DLE_FISSION_ADDITION_ERROR,
+                "DW_DLE_FISSION_ADDITION_ERROR: "
+                "The offset to split dwarf is too large to "
+                "point to the available line section");
             return DW_DLV_ERROR;
         }
     }
@@ -612,7 +629,10 @@ dwarf_srcfiles(Dwarf_Die die,
     line_context = (Dwarf_Line_Context)
         _dwarf_get_alloc(dbg, DW_DLA_LINE_CONTEXT, 1);
     if (line_context == NULL) {
-        _dwarf_error(dbg, error, DW_DLE_ALLOC_FAIL);
+        _dwarf_error_string(dbg, error, DW_DLE_ALLOC_FAIL,
+            "DW_DLE_ALLOC_FAIL: "
+            "Attempting to allocate a single line context "
+            "record fails");
         return DW_DLV_ERROR;
     }
     line_context->lc_new_style_access = FALSE;
@@ -678,7 +698,10 @@ dwarf_srcfiles(Dwarf_Die die,
             if (curr_chain == NULL) {
                 dwarf_dealloc(dbg,name_out,DW_DLA_STRING);
                 dwarf_dealloc(dbg, line_context, DW_DLA_LINE_CONTEXT);
-                _dwarf_error(dbg, error, DW_DLE_ALLOC_FAIL);
+                _dwarf_error_string(dbg, error, DW_DLE_ALLOC_FAIL,
+                      "DW_DLE_ALLOC_FAIL: "
+                      "Allocating a chain record for a file fails "
+                      "in dwarf_srcfiles.");
                 return DW_DLV_ERROR;
             }
             curr_chain->ch_item = name_out;
@@ -706,7 +729,10 @@ dwarf_srcfiles(Dwarf_Die die,
         line_context->lc_file_entry_count);
     if (ret_files == NULL) {
         dwarf_dealloc(dbg, line_context, DW_DLA_LINE_CONTEXT);
-        _dwarf_error(dbg, error, DW_DLE_ALLOC_FAIL);
+        _dwarf_error_string(dbg, error, DW_DLE_ALLOC_FAIL,
+             "DW_DLE_ALLOC_FAIL: "
+             "Allocating an array of file entries fails"
+             " in dwarf_srcfiles()");     
         return DW_DLV_ERROR;
     }
 
@@ -847,7 +873,9 @@ _dwarf_internal_srclines(Dwarf_Die die,
 
     if (line_offset >= dbg->de_debug_line.dss_size) {
         dwarf_dealloc(dbg, stmt_list_attr, DW_DLA_ATTR);
-        _dwarf_error(dbg, error, DW_DLE_LINE_OFFSET_BAD);
+        _dwarf_error_string(dbg, error, DW_DLE_LINE_OFFSET_BAD,
+            "DW_DLE_LINE_OFFSET_BAD: "
+            " in dwarf_internal_srclines, offset not valid");
         return DW_DLV_ERROR;
     }
     section_start = dbg->de_debug_line.dss_data;
@@ -886,11 +914,17 @@ _dwarf_internal_srclines(Dwarf_Die die,
     dwarf_dealloc(dbg, stmt_list_attr, DW_DLA_ATTR);
     if ((line_offset + fission_offset) >
         dbg->de_debug_line.dss_size) {
-        _dwarf_error(dbg, error, DW_DLE_LINE_OFFSET_BAD);
+        _dwarf_error_string(dbg, error, DW_DLE_LINE_OFFSET_BAD,
+            "DW_DLE_LINE_OFFSET_BAD: "
+            "combining split-dwarf offset to the line offset "
+            "gives an invalid total offset");
         return DW_DLV_ERROR;
     }
     if (line_ptr > section_end) {
-        _dwarf_error(dbg, error, DW_DLE_LINE_OFFSET_BAD);
+        _dwarf_error_string(dbg, error, DW_DLE_LINE_OFFSET_BAD,
+            "DW_DLE_LINE_OFFSET_BAD: "
+            "combining split-dwarf offset to the line offset "
+            "gives an offset larger than the line section");
         return DW_DLV_ERROR;
     }
 
@@ -906,7 +940,9 @@ _dwarf_internal_srclines(Dwarf_Die die,
     line_context = (Dwarf_Line_Context)
         _dwarf_get_alloc(dbg, DW_DLA_LINE_CONTEXT, 1);
     if (line_context == NULL) {
-        _dwarf_error(dbg, error, DW_DLE_ALLOC_FAIL);
+        _dwarf_error_string(dbg, error, DW_DLE_ALLOC_FAIL,
+            "DW_DLE_ALLOC_FAIL: get_alloc fails "
+            " allocating a single line context");
         return DW_DLV_ERROR;
     }
     line_context->lc_new_style_access =
@@ -1245,12 +1281,17 @@ dwarf_srclines_from_linecontext(Dwarf_Line_Context line_context,
     Dwarf_Error  *    error)
 {
     if (!line_context || line_context->lc_magic != DW_CONTEXT_MAGIC) {
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH);
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line context passed to dwarf_srclines_from_linecontext"
+            " is null or corrupted");
         return DW_DLV_ERROR;
     }
     if (!line_context->lc_new_style_access) {
-        _dwarf_error(line_context->lc_dbg, error,
-            DW_DLE_LINE_CONTEXT_BOTCH);
+        _dwarf_error_string(line_context->lc_dbg, error,
+            DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line contex access style inappropriate");
         return DW_DLV_ERROR;
     }
     {
@@ -1282,12 +1323,19 @@ dwarf_srclines_two_level_from_linecontext(
     Dwarf_Error  *    error)
 {
     if (!line_context || line_context->lc_magic != DW_CONTEXT_MAGIC) {
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH);
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line context passed to "
+            "dwarf_srclines_to_level_from_linecontext"
+            " is null or corrupted");
         return DW_DLV_ERROR;
     }
     if (!line_context->lc_new_style_access) {
-        _dwarf_error(line_context->lc_dbg, error,
-            DW_DLE_LINE_CONTEXT_BOTCH);
+        _dwarf_error_string(line_context->lc_dbg, error,
+            DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line contex access style inappropriate for two-level "
+            "line table");
         return DW_DLV_ERROR;
     }
     {
@@ -1328,13 +1376,20 @@ dwarf_srclines_table_offset(Dwarf_Line_Context line_context,
     Dwarf_Unsigned * offset,
     Dwarf_Error  *    error)
 {
-    if (!line_context ){
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH);
+    if (!line_context || !offset ){
+        _dwarf_error_string(NULL, error, 
+            DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "in dwarf_srclines_table_offset() an argument "
+            "is null");
         return DW_DLV_ERROR;
     }
     if ( line_context->lc_magic != DW_CONTEXT_MAGIC) {
-        _dwarf_error(NULL, error,
-            DW_DLE_LINE_CONTEXT_BOTCH);
+        _dwarf_error_string(NULL, error,
+            DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "in dwarf_srclines_table_offset() the line context"
+            "is corrupted");
         return DW_DLV_ERROR;
     }
     *offset = line_context->lc_section_offset;
@@ -1352,32 +1407,54 @@ dwarf_srclines_comp_dir(Dwarf_Line_Context line_context,
     const char **  compilation_directory,
     Dwarf_Error  *  error)
 {
-    if (!line_context ){
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH);
+
+    if (!line_context) {
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line context passed to dwarf_srclines_comp_dir"
+            " is null ");
         return DW_DLV_ERROR;
     }
     if (line_context->lc_magic != DW_CONTEXT_MAGIC) {
-        _dwarf_error(NULL, error,
-            DW_DLE_LINE_CONTEXT_BOTCH);
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line context passed to dwarf_srclines_comp_dir"
+            " is corrupted");
         return DW_DLV_ERROR;
+    }
+    if (!compilation_directory) {
+        _dwarf_error_string(NULL, error, 
+            DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "in dwarf_srclines_comp_dir() argument "
+            "compilation_directory is null");
     }
     *compilation_directory =
         (const char *)line_context->lc_compilation_directory;
     return DW_DLV_OK;
 }
 
-/* New October 2015. */
+/* New October 2015. 
+    count_out argument is allowed to be NULL, 
+    but when NULL this function
+    is quite useless... */
 int
 dwarf_srclines_subprog_count(Dwarf_Line_Context line_context,
     Dwarf_Signed * count_out,
     Dwarf_Error * error)
 {
     if (!line_context ){
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH);
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line context passed to dwarf_subprog_count"
+            " is null ");
         return DW_DLV_ERROR;
     }
     if (line_context->lc_magic != DW_CONTEXT_MAGIC) {
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH);
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line context passed to dwarf_srclines_subprog_count"
+            " is corrupted");
         return DW_DLV_ERROR;
     }
     if (count_out) {
@@ -1417,18 +1494,33 @@ dwarf_srclines_subprog_data(Dwarf_Line_Context line_context,
             DW_DLE_LINE_INDEX_WRONG,
             "DW_DLE_LINE_INDEX_WRONG "
             "Call to dwarf_srclines_subprog_data "
-            "finds an Impossible "
+            "finds a negative "
             "index argument value");
         return DW_DLV_ERROR;
     }
     index = (Dwarf_Unsigned)index_in;
     if (!line_context || line_context->lc_magic != DW_CONTEXT_MAGIC) {
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH);
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line context passed to dwarf_srclines_subprog_data"
+            " is corrupted");
         return DW_DLV_ERROR;
     }
     if (index < 1 || index > line_context->lc_subprogs_count) {
-        _dwarf_error(line_context->lc_dbg, error,
-            DW_DLE_LINE_CONTEXT_INDEX_WRONG);
+        _dwarf_error_string(line_context->lc_dbg,error,
+            DW_DLE_LINE_INDEX_WRONG,
+            "DW_DLE_LINE_INDEX_WRONG "
+            "Call to dwarf_srclines_subprog_data "
+            "finds an Impossible "
+            "index argument value");
+        return DW_DLV_ERROR;
+    }
+    if (!name || !decl_file ||!decl_line) {
+        _dwarf_error_string(line_context->lc_dbg,error,
+            DW_DLE_LINE_INDEX_WRONG,
+            "DW_DLE_LINE_INDEX_WRONG "
+            "Call to dwarf_srclines_subprog_data "
+            "finds null arguments. Caller error.");
         return DW_DLV_ERROR;
     }
     sub = line_context->lc_subprogs + (index-1);
@@ -1446,8 +1538,12 @@ dwarf_srclines_files_indexes(Dwarf_Line_Context line_context,
     Dwarf_Signed   *endindex,
     Dwarf_Error    * error)
 {
-    if (line_context->lc_magic != DW_CONTEXT_MAGIC) {
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH);
+    if (!line_context || line_context->lc_magic != DW_CONTEXT_MAGIC
+       || !baseindex || !file_count ||!endindex) {
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line context passed to dwarf_srclines_files_indexes"
+            " is null or corrupted or other argument is null");
         return DW_DLV_ERROR;
     }
     {
@@ -1591,7 +1687,10 @@ dwarf_srclines_files_data_b(Dwarf_Line_Context line_context,
         return DW_DLV_ERROR;
     }
     if (!line_context || line_context->lc_magic != DW_CONTEXT_MAGIC) {
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH);
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line context passed to dwarf_srclines_files_data_b " 
+            "is null or corrupted");
         return DW_DLV_ERROR;
     }
 
@@ -1635,15 +1734,21 @@ dwarf_srclines_files_data_b(Dwarf_Line_Context line_context,
     }
 
     if (index < baseindex || index >= endindex) {
-        _dwarf_error(line_context->lc_dbg, error,
-            DW_DLE_LINE_CONTEXT_INDEX_WRONG);
-            return DW_DLV_ERROR;
+        _dwarf_error_string(line_context->lc_dbg, error,
+            DW_DLE_LINE_CONTEXT_INDEX_WRONG,
+            "DW_DLE_LINE_CONTEXT_INDEX_WRONG: "
+            "line index is out of range");
+        return DW_DLV_ERROR;
     }
     fi = _dwarf_file_entry_by_index(line_context,
         baseindex, index);
     if (!fi) {
-        _dwarf_error(line_context->lc_dbg, error,
-            DW_DLE_LINE_HEADER_CORRUPT);
+        _dwarf_error_string(line_context->lc_dbg, error,
+            DW_DLE_LINE_HEADER_CORRUPT,
+            "DW_DLE_LINE_HEADER_CORRUPT: "
+            "Index  to file entry indwarf_srclines_files_data_b" 
+            " is impossible value");
+
         return DW_DLV_ERROR;
     }
 
@@ -1677,7 +1782,9 @@ dwarf_srclines_include_dir_count(Dwarf_Line_Context line_context,
 {
     Dwarf_Signed scount = 0;
     if (!line_context || line_context->lc_magic != DW_CONTEXT_MAGIC) {
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH);
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line context passed to include_dir_count  is null or corrupted");
         return DW_DLV_ERROR;
     }
     scount = (Dwarf_Signed)line_context->lc_include_directories_count;
@@ -1717,7 +1824,10 @@ dwarf_srclines_include_dir_data(Dwarf_Line_Context line_context,
         return DW_DLV_ERROR;
     }
     if (!line_context || line_context->lc_magic != DW_CONTEXT_MAGIC) {
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH);
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line context passed to dwarf_srclines_include_dir_data "
+            "is null or corrupted");
         return DW_DLV_ERROR;
     }
     version = line_context->lc_version_number;
@@ -1725,8 +1835,10 @@ dwarf_srclines_include_dir_data(Dwarf_Line_Context line_context,
         the experimental line table */
     if (version == DW_LINE_VERSION5) {
         if (index >= line_context->lc_include_directories_count) {
-            _dwarf_error(line_context->lc_dbg, error,
-                DW_DLE_LINE_CONTEXT_INDEX_WRONG);
+            _dwarf_error_string(line_context->lc_dbg, error,
+                DW_DLE_LINE_CONTEXT_INDEX_WRONG,
+                "DW_DLE_LINE_CONTEXT_INDEX_WRONG: DWARF5 file index "
+                "value is out of range");
             return DW_DLV_ERROR;
         }
         *name = (const char *)
@@ -1734,8 +1846,11 @@ dwarf_srclines_include_dir_data(Dwarf_Line_Context line_context,
     } else {
         if (index < 1 ||
             index > line_context->lc_include_directories_count) {
-            _dwarf_error(line_context->lc_dbg, error,
-                DW_DLE_LINE_CONTEXT_INDEX_WRONG);
+            _dwarf_error_string(line_context->lc_dbg, error,
+                DW_DLE_LINE_CONTEXT_INDEX_WRONG,
+                "DW_DLE_LINE_CONTEXT_INDEX_WRONG: "
+                "DWARF(version < 5) file index value "
+                "is out of range");
             return DW_DLV_ERROR;
         }
         *name = (const char *)
@@ -1751,8 +1866,12 @@ dwarf_srclines_version(Dwarf_Line_Context line_context,
     Dwarf_Small    *table_count_out,
     Dwarf_Error *error)
 {
-    if (!line_context || line_context->lc_magic != DW_CONTEXT_MAGIC) {
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH);
+    if (!line_context || !version_out ||
+        !table_count_out || line_context->lc_magic != DW_CONTEXT_MAGIC) {
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_BOTCH,
+            "DW_DLE_LINE_CONTEXT_BOTCH: "
+            "line context passed to dwarf_srclines_version "
+            "is null or corrupted or some argument is null");
         return DW_DLV_ERROR;
     }
     *version_out = line_context->lc_version_number;
@@ -1771,7 +1890,9 @@ dwarf_linebeginstatement(Dwarf_Line line,
     Dwarf_Bool * return_bool, Dwarf_Error * error)
 {
     if (line == NULL || return_bool == 0) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+            "DW_DLE_DWARF_LINE_NULL,  an argument to "
+            " dwarf_linebeginstatement is null");
         return DW_DLV_ERROR;
     }
 
@@ -1796,11 +1917,12 @@ dwarf_lineendsequence(Dwarf_Line line,
     Dwarf_Bool * return_bool,
     Dwarf_Error * error)
 {
-    if (line == NULL) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+    if (line == NULL || return_bool == NULL ) {
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+            "DW_DLE_DWARF_LINE_NULL,  an argument to "
+            " dwarf_lineendsequence() is null");
         return DW_DLV_ERROR;
     }
-
     *return_bool = (line->li_l_data.li_end_sequence);
     return DW_DLV_OK;
 }
@@ -1813,10 +1935,11 @@ dwarf_lineno(Dwarf_Line line,
     Dwarf_Unsigned * ret_lineno, Dwarf_Error * error)
 {
     if (line == NULL || ret_lineno == 0) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+            "DW_DLE_DWARF_LINE_NULL,  an argument to "
+            " dwarf_lineno() is null");
         return DW_DLV_ERROR;
     }
-
     *ret_lineno = (line->li_l_data.li_line);
     return DW_DLV_OK;
 }
@@ -1841,7 +1964,9 @@ dwarf_line_srcfileno(Dwarf_Line line,
     Dwarf_Unsigned * ret_fileno, Dwarf_Error * error)
 {
     if (line == NULL || ret_fileno == 0) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+            "DW_DLE_DWARF_LINE_NULL,  an argument to "
+            " dwarf_srcfileno() is null ");
         return DW_DLV_ERROR;
     }
     /*  li_file must be <= line->li_context->lc_file_entry_count else
@@ -1859,8 +1984,10 @@ int
 dwarf_line_is_addr_set(Dwarf_Line line,
     Dwarf_Bool *is_addr_set, Dwarf_Error * error)
 {
-    if (line == NULL) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+    if (line == NULL || is_addr_set == NULL) {
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+            "DW_DLE_DWARF_LINE_NULL,  an argument to "
+            " dwarf_is_addr_set() is null");
         return DW_DLV_ERROR;
     }
 
@@ -1878,7 +2005,9 @@ dwarf_lineaddr(Dwarf_Line line,
     Dwarf_Addr * ret_lineaddr, Dwarf_Error * error)
 {
     if (line == NULL || ret_lineaddr == 0) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+            "DW_DLE_DWARF_LINE_NULL, an argument to "
+            " dwarf_lineaddr() is null");
         return DW_DLV_ERROR;
     }
 
@@ -1902,7 +2031,9 @@ dwarf_lineoff_b(Dwarf_Line line,
     Dwarf_Unsigned * ret_lineoff, Dwarf_Error * error)
 {
     if (line == NULL || ret_lineoff == 0) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+            "DW_DLE_DWARF_LINE_NULL, an argument to "
+            " dwarf_lineoff_b() is null");
         return DW_DLV_ERROR;
     }
 
@@ -2048,7 +2179,9 @@ _dwarf_filename(Dwarf_Line_Context context,
     file_entry = _dwarf_file_entry_by_index(context,
         baseindex, fileno);
     if (!file_entry) {
-        _dwarf_error(dbg, error, DW_DLE_LINE_HEADER_CORRUPT);
+        _dwarf_error_string(dbg, error, DW_DLE_LINE_HEADER_CORRUPT,
+            "DW_DLE_LINE_HEADER_CORRUPT: "
+            " a fileno has no file entry in dwarf_filename()");
         return DW_DLV_ERROR;
     }
 
@@ -2061,12 +2194,17 @@ int
 dwarf_linesrc(Dwarf_Line line, char **ret_linesrc,
     Dwarf_Error * error)
 {
-    if (line == NULL) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+    if (line == NULL || ret_linesrc == NULL) {
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+             "DW_DLE_DWARF_LINE_NULL: "
+             " An argument to dwarf_linesrc is null");
         return DW_DLV_ERROR;
     }
     if (line->li_context == NULL) {
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_NULL);
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_NULL,
+            "DW_DLE_LINE_CONTEXT_NULL: "
+            "The line context is null in the line passed to "
+            "dwarf_linesrc");
         return DW_DLV_ERROR;
     }
     return _dwarf_filename(line->li_context,
@@ -2082,8 +2220,10 @@ int
 dwarf_lineblock(Dwarf_Line line,
     Dwarf_Bool * return_bool, Dwarf_Error * error)
 {
-    if (line == NULL) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+    if (line == NULL || return_bool == NULL) {
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+            "DW_DLE_DWARF_LINE_NULL: "
+            "A required argument to dwarf_lineblock is null");
         return DW_DLV_ERROR;
     }
     *return_bool = (line->li_l_data.li_basic_block);
@@ -2100,8 +2240,12 @@ dwarf_prologue_end_etc(Dwarf_Line  line,
     Dwarf_Unsigned * discriminator,
     Dwarf_Error *    error)
 {
-    if (line == NULL) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+    if (line == NULL || prologue_end == NULL ||
+        epilogue_begin == NULL || isa == NULL ||
+        discriminator == NULL) {
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+             "DW_DLE_DWARF_LINE_NULL: "
+             " A required argument to dwarf_prologue_end_etc is null");
         return DW_DLV_ERROR;
     }
     *prologue_end = line->li_l_data.li_prologue_end;
@@ -2117,8 +2261,10 @@ dwarf_linelogical(Dwarf_Line line,
     Dwarf_Unsigned * logical,
     Dwarf_Error*     error)
 {
-    if (line == NULL) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+    if (line == NULL || logical == NULL) {
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+             "DW_DLE_DWARF_LINE_NULL: "
+             " A required argument to dwarf_linelogical is null");
         return DW_DLV_ERROR;
     }
     *logical = line->li_l_data.li_line;
@@ -2130,8 +2276,10 @@ dwarf_linecontext(Dwarf_Line line,
     Dwarf_Unsigned * context,
     Dwarf_Error*     error)
 {
-    if (line == NULL) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+    if (line == NULL || context == NULL) {
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+             "DW_DLE_DWARF_LINE_NULL: "
+             " A required argument to dwarf_linecontext is null");
         return DW_DLV_ERROR;
     }
     *context = (line->li_l_data.li_call_context);
@@ -2143,8 +2291,10 @@ dwarf_line_subprogno(Dwarf_Line line,
     Dwarf_Unsigned * subprog,
     Dwarf_Error *    error)
 {
-    if (line == NULL) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+    if (line == NULL || subprog == NULL) {
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+             "DW_DLE_DWARF_LINE_NULL: "
+             " A required argument to dwarf_line_subprogno is null");
         return DW_DLV_ERROR;
     }
     *subprog = (line->li_l_data.li_subprogram);
@@ -2163,12 +2313,19 @@ dwarf_line_subprog(Dwarf_Line line,
     Dwarf_Debug dbg;
     int res;
 
-    if (line == NULL) {
-        _dwarf_error(NULL, error, DW_DLE_DWARF_LINE_NULL);
+    if (line == NULL || subprog_name == NULL ||
+        decl_filename ==NULL || decl_line == NULL) {
+        _dwarf_error_string(NULL, error, DW_DLE_DWARF_LINE_NULL,
+             "DW_DLE_DWARF_LINE_NULL: "
+             " A required argument to dwarf_line_subprog is null");
         return DW_DLV_ERROR;
     }
     if (line->li_context == NULL) {
-        _dwarf_error(NULL, error, DW_DLE_LINE_CONTEXT_NULL);
+        _dwarf_error_string(NULL, error, DW_DLE_LINE_CONTEXT_NULL,
+            "DW_DLE_LINE_CONTEXT_NULL: "
+            " the line passed in to dwarf_line_subprog "
+            "has no context: "
+            " something is corrupted");
         return DW_DLV_ERROR;
     }
     dbg = line->li_context->lc_dbg;
@@ -2180,7 +2337,11 @@ dwarf_line_subprog(Dwarf_Line line,
         return DW_DLV_OK;
     }
     if (subprog_no > line->li_context->lc_subprogs_count) {
-        _dwarf_error(dbg, error, DW_DLE_NO_FILE_NAME);
+        _dwarf_error_string(dbg, error, DW_DLE_NO_FILE_NAME,
+             "DW_DLE_NO_FILE_NAME:"
+            " the line passed in to dwarf_line_subprog "
+            "has an impossible subprogno, "
+            " something is corrupted");
         return DW_DLV_ERROR;
     }
     /*  Adjusting for 1 origin subprog no */
