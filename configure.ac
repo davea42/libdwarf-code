@@ -443,7 +443,7 @@ AS_IF(
     [test "x${enable_decompression}" = "xyes"],
     [
         AS_IF(
-            echo "dadebug zlib ${have_pc_zlib} ${have_zlib}"
+            echo "have_pc_zlib: ${have_pc_zlib} zlib: ${have_zlib}"
             [test "x${have_pc_zlib}" = "xno"  -a "x${have_zlib}" = "xyes"],
             [
                 AC_SEARCH_LIBS(
@@ -463,7 +463,7 @@ AS_IF(
     [test "x${enable_decompression}" = "xyes"],
     [
         AS_IF(
-            echo "dadebug zstd ${have_pc_zstd} ${have_zstd}"
+            echo "have pc_zstd: ${have_pc_zstd} zstd: ${have_zstd}"
             [test "x${have_pc_zstd}" = "xno"  -a "x${have_zstd}" = "xyes"],
             [
                 AC_SEARCH_LIBS(
