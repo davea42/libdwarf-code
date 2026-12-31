@@ -1383,6 +1383,7 @@ do_decompress(Dwarf_Debug dbg,
             _dwarf_error_string(dbg, error,
                 DW_DLE_ZDEBUG_INPUT_FORMAT_ODD,
                 dwarfstring_string(&m));
+            dwarfstring_destructor(&m);
             _dwarf_malloc_section_free(section);
             _dw_empty_this_section(section);
             return DW_DLV_ERROR;
