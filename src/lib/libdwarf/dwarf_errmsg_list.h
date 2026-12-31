@@ -41,7 +41,7 @@ Portions Copyright (C) 2008-2023 David Anderson.  All Rights Reserved.
    pointers saves DW_DLE_LAST+1 relocations at runtime
    for libdwarf as DSO (libdwarf.so).
 */
-#define DW_MAX_MSG_LEN 111
+#define DW_MAX_MSG_LEN 114
 static const char _dwarf_errmsgs[DW_DLE_LAST+1][DW_MAX_MSG_LEN] = {
 {"DW_DLE_No error (0)\n"},
 {"DW_DLE_VMM (1) dwarf format/library version mismatch"},
