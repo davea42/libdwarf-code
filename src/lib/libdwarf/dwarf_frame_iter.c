@@ -115,6 +115,9 @@ dwarf_iterate_fde_all_regs3(Dwarf_Fde fde,
     allreg_data.aa_callback  = dwarf_callback_all_regs3;
     allreg_data.aa_frameregtable  = fde_frame_table;
     output_table_real_data_size = regtab3->rt3_reg_table_size;
+    /*  Initializing discards any table memoized by
+        dwarf_get_fde_info_for_reg3_c(). */
+    fde->fd_have_fde_frame_tab = FALSE;
     res = _dwarf_initialize_frame_table(dbg, fde_frame_table,
         output_table_real_data_size,
         regtab3,
