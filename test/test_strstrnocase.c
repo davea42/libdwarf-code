@@ -49,4 +49,3 @@ int main(void)
     test("","",0);
     test("aaaaa","aaaaaaaa",0);
 }
-

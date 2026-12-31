@@ -308,21 +308,20 @@ test2(void)
     dwarfstring_reset(&targ);
     dwarfstring_reset(&inp);
     {
-        char longname[400];
+        char xlongname[400];
         size_t i = 0;
 
-        longname[0] = '/';
-        for (i = 1; i < (sizeof(longname) -1); ++i) {
-            longname[i] = 'a';
+        xlongname[0] = '/';
+        for (i = 1; i < (sizeof(xlongname) -1); ++i) {
+            xlongname[i] = 'a';
         }
-        longname[sizeof(longname) -1] = 0;
-        dwarfstring_append(&inp,longname);
+        xlongname[sizeof(xlongname) -1] = 0;
+        dwarfstring_append(&inp,xlongname);
         res = _dwarf_pathjoinl(&targ,&inp);
-        checkjoin(DW_DLV_OK,res,longname,
+        checkjoin(DW_DLV_OK,res,xlongname,
             dwarfstring_string(&targ),
             __LINE__,__FILE__);
     }
-
     dwarfstring_destructor(&targ);
     dwarfstring_destructor(&inp);
 }
