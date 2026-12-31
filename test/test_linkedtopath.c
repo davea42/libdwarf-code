@@ -212,6 +212,7 @@ test2(void)
 {
     dwarfstring targ;
     dwarfstring inp;
+    char longname[300];
     int res = 0;
 
     dwarfstring_constructor(&targ);
@@ -270,6 +271,19 @@ test2(void)
     dwarfstring_append(&inp,"jkl/");
     res = _dwarf_pathjoinl(&targ,&inp);
     checkjoin(DW_DLV_OK,res,"jkl/",dwarfstring_string(&targ),
+        __LINE__,__FILE__);
+
+    /*  An input longer than the 256 byte scratch buffer
+        _dwarf_pathjoinl() uses on Windows, with an empty
+        target, so the join runs through the branch that
+        has to allocate. */
+    dwarfstring_reset(&targ);
+    dwarfstring_reset(&inp);
+    memset(longname,'d',sizeof(longname)-1);
+    longname[sizeof(longname)-1] = 0;
+    dwarfstring_append(&inp,longname);
+    res = _dwarf_pathjoinl(&targ,&inp);
+    checkjoin(DW_DLV_OK,res,longname,dwarfstring_string(&targ),
         __LINE__,__FILE__);
 
     dwarfstring_reset(&targ);
