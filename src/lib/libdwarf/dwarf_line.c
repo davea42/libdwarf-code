@@ -1596,7 +1596,7 @@ dwarf_srclines_files_indexes(Dwarf_Line_Context line_context,
     dwarfdump does) quadratic in the number of file entries
     in a crafted .debug_line header.  Build an array of the
     list once and index it directly.  If the allocation
-    fails, fall back to walking the list. */
+    fails, fall back to walking the list.  */
 static Dwarf_File_Entry
 _dwarf_file_entry_by_index(Dwarf_Line_Context context,
     Dwarf_Signed baseindex, Dwarf_Signed index)
@@ -1612,16 +1612,37 @@ _dwarf_file_entry_by_index(Dwarf_Line_Context context,
     if (offset >= context->lc_file_entry_count) {
         return NULL;
     }
+    /*  lc_file_entry_count is the number of files listed
+        in this Line_Context. lc_file_entry_array_count is
+        what we will fill in here when it seems worthwhile. */
     if (context->lc_file_entry_array_count !=
         context->lc_file_entry_count) {
         Dwarf_File_Entry *array = 0;
-        if (context->lc_file_entry_count <=
-            (Dwarf_Unsigned)(~(size_t)0) /
-            sizeof(Dwarf_File_Entry)) {
+        Dwarf_Unsigned entry_byte_length = 0;
+    
+        if( context->lc_line_ptr_end < context->lc_line_ptr_start) {
+            /*  There is a major botch here, impossible.  */
+            return NULL;
+        }
+        /*  Now we know entry_byte_length will be non-negative,
+            so subtraction gets what we want.
+            start and end are byte pointers, so length is
+            byte length */
+        entry_byte_length = (Dwarf_Unsigned)
+            (context->lc_line_ptr_end - context->lc_line_ptr_start);
+        if (context->lc_file_entry_count <= entry_byte_length ) {
+            /*  A sanity check. Only malloc if
+                there is a reasonable chance of the
+                size to malloc being sensible and if there
+                enough actual lines here to be a performance
+                issue. One supposes a really unusual
+                line table might invalidate this test, but
+                that is still safe in that the right output
+                will be seen by callers. */
             array = (Dwarf_File_Entry *)malloc(
                 (size_t)context->lc_file_entry_count *
                 sizeof(Dwarf_File_Entry));
-        }
+        } 
         if (array) {
             fe = context->lc_file_entries;
             for (i = 0; i < context->lc_file_entry_count; i++) {
@@ -1648,6 +1669,8 @@ _dwarf_file_entry_by_index(Dwarf_Line_Context context,
         context->lc_file_entry_count) {
         return context->lc_file_entry_array[offset];
     }
+    /*  The original slow search done as backup, quadratic in
+        lc_file_entries */
     fe = context->lc_file_entries;
     for (i = 0; i < offset; i++) {
         if (!fe) {
