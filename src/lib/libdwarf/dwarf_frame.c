@@ -932,6 +932,9 @@ dwarf_get_fde_info_for_all_regs3_b(Dwarf_Fde fde,
     if (res == DW_DLV_ERROR) {
         return res;
     }
+    /*  Initializing discards any table memoized by
+        dwarf_get_fde_info_for_reg3_c(). */
+    fde->fd_have_fde_frame_tab = FALSE;
     res = _dwarf_initialize_frame_table(dbg, fde_frame_table,
         output_table_real_data_size, reg_table, error);
     if (res != DW_DLV_OK) {
@@ -1874,9 +1877,13 @@ _dwarf_empty_frame_table(struct Dwarf_Frame_s *frame)
             rt->rt3_reg_table_size = 0;
             free(rt);
         }
-        frame->fr_regtable = 0;
-        frame->fr_owns_regtable = FALSE;
     }
+    /*  If not owned, fr_regtable is the table of a caller of
+        dwarf_get_fde_info_for_all_regs3_b() or
+        dwarf_iterate_fde_all_regs3(). We must not keep
+        a pointer to it after the call returns. */
+    frame->fr_regtable = 0;
+    frame->fr_owns_regtable = FALSE;
 }
 
 /*  Return DW_DLV_OK if we succeed. else return DW_DLV_ERROR.  */
