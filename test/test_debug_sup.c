@@ -45,6 +45,9 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 static int errcount;
 
+
+/*  Faking it here. endianness matters to the
+    version field. */
 static void
 copy_bytes(void *dst, const void *src, unsigned long len)
 {
@@ -68,7 +71,17 @@ static void
 test_null_out_ptr(void)
 {
     static Dwarf_Small sec[] = {
+    /*  So here we deal with the endinness of version,
+        since copy_bytes is not doing it.
+        The bug with endianness intruduced in
+        github PR #403 (this test source
+        new from that PR).
+    */
+#ifdef WORDS_BIGENDIAN
+        0x00, 0x05, 0x01, 'a', 0x00, 0x01, 0x42
+#else
         0x05, 0x00, 0x01, 'a', 0x00, 0x01, 0x42
+#endif
     };
     struct Dwarf_Debug_s dbg_s;
     Dwarf_Half ver = 0;
@@ -88,7 +101,14 @@ test_null_out_ptr(void)
         return;
     }
     if (ver != 5 || clen != 1 || !cptr || cptr[0] != 0x42) {
+        /*  This to help debugging if something wrong. */
         printf("FAIL test_null_out_ptr: unexpected fields\n");
+        printf("ver %u\n",ver);
+        printf("clen %lu\n",(unsigned long)clen);
+        printf("cptr 0x%lx\n",(unsigned long)cptr);
+        if (cptr) {
+            printf("cptr[0] 0x%x\n",cptr[0]);
+        }
         ++errcount;
     }
 }
