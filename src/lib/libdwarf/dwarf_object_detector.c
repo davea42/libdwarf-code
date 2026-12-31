@@ -194,6 +194,7 @@ struct dos_header {
 #define IMAGE_FILE_MACHINE_I386_dw  0x14c
 #define IMAGE_FILE_MACHINE_IA64_dw  0x200
 #define IMAGE_FILE_MACHINE_AMD64_dw 0x8664
+#define IMAGE_FILE_MACHINE_ARM64_dw 0xaa64
 
 struct pe_image_file_header {
     TYP(im_machine,2);
@@ -415,6 +416,7 @@ is_pe_object(int fd,
             return DW_DLV_OK;
         case IMAGE_FILE_MACHINE_IA64_dw:
         case IMAGE_FILE_MACHINE_AMD64_dw:
+        case IMAGE_FILE_MACHINE_ARM64_dw:
             *offsetsize = 64;
             *endian = locendian;
             return DW_DLV_OK;
