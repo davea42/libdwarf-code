@@ -1,3 +1,122 @@
+2026-12-31:  David Anderson
+    commit 061816a76b571f0460c7c01736800e6e35be3de0
+
+    The test code here, introduced in github PR #403,
+    was incorrect when running on a big-endian machine.
+    It's explicitly initializing by hand, and byte
+    by byte, a version field, so we have to have
+    big- and little-endian environments set
+    it up differently.
+            modified:   test/test_debug_sup.c
+
+2026-12-31:  David Anderson
+    commit b6710b8afeb388baf60ee8237f166b60022efb16
+
+    A few lines of code shadowed longname with
+    a different thing of the same name.
+    Now those few name xlogname
+            modified:   test/test_linkedtopath.c
+
+    the last line of the file was blank.
+    Deleted the blank line.
+            modified:   test/test_strstrnocase.c
+
+2026-12-31:  David Anderson
+    commit c91af070d0398c8db1f38e666e8eb9f82860feda
+
+    PR #409 resulted tripping against a line limit
+    in dwarf_errmsg_list.h.
+    so 111 -> 114.  Sufficent.
+            modified:   src/lib/libdwarf/dwarf_errmsg_list.h
+
+2026-12-31:  David Anderson
+    commit 1406b407c4a56fa43d3e024abff70aae776a7802
+    Merge: fd238d08 6666928a
+
+    Merge branch 'main' of https://github.com/davea42/libdwarf-code
+    Merging PR #409 to so libdwarf can read
+    ARM64 executables in the pe detector.
+    The executable involved was produced by the go
+    compiler.
+
+2026-12-31:  xmorvay
+    commit 6666928a35a21c3676b334b4d8c49993726bbf70
+
+    recognize windows arm64 executables in the pe detector (#409)
+
+2026-12-31:  David Anderson
+    commit fd238d082f5d757269c98bf345cc90d59f0e9fa0
+    Merge: 7a63800b 912a5644
+
+    Merge branch 'main' of https://github.com/davea42/libdwarf-code
+    Merge of PR 408, this fixes a leak in joining
+    paths longer than 256 when in Windows/msys2.
+
+2027-01-01:  arshsmith
+    commit 912a5644b387327fb58b1dd8718da750e58fd56e
+
+    fix dwarfstring leak in _dwarf_pathjoinl and do_decompress (#408)
+
+2026-12-31:  David Anderson
+    commit 7a63800b69a97fa5cbb2629c63ef45b119cdf2fa
+    Merge: 281039ed 1611f1d8
+
+    Merge branch 'main' of https://github.com/davea42/libdwarf-code
+    Incorporating PR407 to fix
+    problems with allocations going stale.
+
+2026-12-31:  Jizon-Dev
+    commit 1611f1d8dfe5098c162826ca905c74e2149780a7
+
+    Do not keep the caller's register table after use (#407)
+
+    dwarf_get_fde_info_for_all_regs3_b() and
+    dwarf_iterate_fde_all_regs3() point the FDE's frame table at
+    the caller's Dwarf_Regtable3. _dwarf_empty_frame_table() only
+    clears that pointer when libdwarf owns the table, and
+    fd_have_fde_frame_tab stays TRUE from an earlier
+    dwarf_get_fde_info_for_reg3_c().
+
+    A later dwarf_get_fde_info_for_reg3_c() at the same pc then
+    uses the caller's table, which may have been freed
+    (heap-use-after-free write) or be smaller than the column
+    asked for (out-of-bounds read).
+
+    Always clear the pointer, and drop the memoized state in both
+    functions.
+
+    Co-authored-by: Claude Opus 5.6 <noreply@anthropic.com>
+
+2026-12-30:  David Anderson
+    commit 281039edce9e33aaca27516db0ac32c1942ab7c7
+
+    refining the code in #405 to reflect the size of data
+    in .debug_line.
+    Eliminating the possibility of an excessively large
+    malloc as part of accessing malloc data.
+            modified:   src/lib/libdwarf/dwarf_line.c
+
+2026-12-30:  David Anderson
+    commit d5e187882b698b77191d1d9d635f12b804ec2cb4
+
+    Removed lc_line_ptr_lines as the field was never set or used.
+    Added and corrected commentary.
+            modified:   src/lib/libdwarf/dwarf_line.h
+
+2026-12-30:  David Anderson
+    commit e1f6761ea0da9bf2e3bb32a76f5224b01cb90b57
+
+    Changing "dadebug" to something meaningful.
+    It is just for checking (by you, the reader)
+    of the setup of zlib/zstd.
+            modified:   configure.ac
+
+2026-12-29:  David Anderson
+    commit 0eb5eed78241c150645130b1d7ed45658d929f81
+
+    Updated with latest git log
+            modified:   ChangeLog
+
 2026-12-29:  David Anderson
     commit 1295d3678c83fc93f2078fbb7db94fc8d95cbb6e
 
